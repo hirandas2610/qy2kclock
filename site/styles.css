@@ -120,7 +120,12 @@ h3 { font-size: 1rem; margin: 1.1rem 0 .6rem; }
 .review small { color: var(--text-secondary); }
 .review a { margin-right: .75rem; }
 .impact { font-weight: 650; color: var(--text-primary); }
+.clock-history { margin-top: 1rem; border-top: 1px solid var(--border); }
+#history-note { margin-bottom: .65rem; }
 #history-panel { margin-top: .7rem; }
+.history-count { font-size: .875rem; }
+.history-more { margin-top: .5rem; border: 1px solid var(--border); background: var(--surface-inset); }
+.history-more:hover { background: var(--surface-hover); }
 .checks span { background: var(--surface-hover); color: var(--primary); padding: .3rem .6rem; border-radius: var(--radius-sm); font-family: var(--font-clock); }
 [data-direction="closer"] { color: var(--urgency); }
 @media (prefers-reduced-motion: no-preference) {

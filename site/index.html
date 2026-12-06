@@ -70,7 +70,17 @@
         <summary id="review-summary">Reviewed developments</summary>
         <div id="reviews" class="reviews"></div>
       </details>
-      <details id="history-panel"><summary>Recent forecast history</summary><ul id="history" class="signals"></ul></details>
+      <section class="clock-history" aria-labelledby="history-title">
+        <h3 id="history-title">Recent clock changes</h3>
+        <p id="history-note" hidden></p>
+        <ul id="history-changes" class="signals" hidden></ul>
+        <details id="history-panel">
+          <summary>View daily checks</summary>
+          <p id="history-count" class="history-count" role="status"></p>
+          <ul id="history" class="signals"></ul>
+          <button id="history-more" class="history-more" type="button" aria-controls="history" hidden>Show older checks</button>
+        </details>
+      </section>
     </section>
 
     <section class="panel readiness" id="readiness" aria-labelledby="readiness-title">

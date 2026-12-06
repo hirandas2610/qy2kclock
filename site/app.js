@@ -279,8 +279,51 @@ function movementText(days) {
   return Math.abs(days) + (Math.abs(days) === 1 ? " day " : " days ") + (days < 0 ? "closer" : "later");
 }
 
+function showHistory(history) {
+  const changes = byId("history-changes");
+  const note = byId("history-note");
+  const panel = byId("history-panel");
+  const daily = byId("history");
+  const count = byId("history-count");
+  const more = byId("history-more");
+  changes.replaceChildren();
+  daily.replaceChildren();
+  panel.hidden = history.length === 0;
+
+  const movements = history.filter((entry) => entry.days !== 0).slice(0, 5);
+  changes.hidden = movements.length === 0;
+  const latestMovement = history.findIndex((entry) => entry.days !== 0);
+  note.hidden = latestMovement === 0;
+  note.textContent = latestMovement < 0 ? "No median changes recorded yet."
+    : latestMovement === 1 ? "No median change in the latest daily check."
+    : "No median change in the last " + latestMovement + " daily checks.";
+
+  for (const entry of movements) {
+    const item = document.createElement("li");
+    const previousMedian = dateFormat.format(utc(entry.median) - entry.days * dayMs);
+    const dates = document.createElement("small");
+    dates.textContent = previousMedian + " → " + formatDay(entry.median) + " · median";
+    item.append(formatDay(entry.day) + " · " + movementText(entry.days), dates);
+    changes.append(item);
+  }
+
+  let shown = 0;
+  function showBatch() {
+    for (const entry of history.slice(shown, shown + 14)) {
+      const item = document.createElement("li");
+      item.textContent = formatDay(entry.day) + " · " + formatDay(entry.median) + " median · " + movementText(entry.days);
+      daily.append(item);
+      shown += 1;
+    }
+    count.textContent = "Showing " + shown + " of " + history.length + (history.length === 1 ? " check" : " checks");
+    more.hidden = shown >= history.length;
+  }
+  more.onclick = showBatch;
+  showBatch();
+}
+
 function showMovement(snapshot) {
-  for (const id of ["changes", "reviews", "history"]) byId(id).replaceChildren();
+  for (const id of ["changes", "reviews"]) byId(id).replaceChildren();
   const reviewCount = snapshot.reviews.length;
   byId("review-panel").hidden = reviewCount === 0;
   byId("review-summary").textContent = "Reviewed developments (" + reviewCount + ")";
@@ -328,11 +371,7 @@ function showMovement(snapshot) {
     addLink(card, entry.source, entry.url);
     byId("reviews").append(card);
   }
-  for (const entry of snapshot.history.slice(0, 14)) {
-    const item = document.createElement("li");
-    item.textContent = formatDay(entry.day) + " · " + formatDay(entry.median) + " median · " + movementText(entry.days);
-    byId("history").append(item);
-  }
+  showHistory(snapshot.history);
 }
 
 function showReadinessTimeline(domains, authorityTargets, snapshot) {

@@ -1,5 +1,7 @@
 # Qy2kClock
 
+[![Qy2kClock dashboard showing the RSA-2048 countdown, the P-256 selector, and the probability chart](docs/dashboard.png)](https://hirandas2610.github.io/qy2kclock/)
+
 **How much time might we have before a quantum computer can break widely used cryptography?**
 
 I built [Qy2kClock](https://hirandas2610.github.io/qy2kclock/) to give people a clearer view of what is happening in quantum computing, what the evidence tells us, and when a practical break might become possible. It is a static dashboard with a countdown, a probability chart, and source links that explain what moved the clock. Switch between forecast targets to see their own charts, evidence reviews, and history.

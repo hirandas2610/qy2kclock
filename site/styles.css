@@ -39,6 +39,20 @@ body { margin: 0; background: var(--background); color: var(--text-primary); fon
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.3rem; border-bottom: 1px solid var(--border); }
 .brand { display: inline-flex; align-items: center; font: 700 1.25rem var(--font-heading); letter-spacing: -.045em; white-space: nowrap; text-decoration: none; color: var(--text-primary); }
 .brand span { color: var(--primary); }
+.masthead-brand { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; }
+.repo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  color: var(--link);
+  font: 600 .8rem/1.4 var(--font-clock);
+  text-decoration: none;
+}
+.repo-badge:hover { border-color: var(--primary); background: var(--selected); }
 nav { display: flex; flex-wrap: wrap; gap: clamp(.7rem, 3vw, 1.8rem); }
 nav a { color: var(--text-secondary); text-decoration: none; font-size: .9rem; }
 nav a:hover { color: var(--text-primary); text-decoration: underline; }

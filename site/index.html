@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A transparent forecast of when quantum computers could break widely used public-key cryptography.">
+  <meta name="theme-color" content="#0c0d12">
+  <title>Qy2kClock · Quantum Y2K Event Clock</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="brand" href="./">Qy2k<span>Clock</span></a>
+    <nav aria-label="Page"><a href="#readiness">Readiness</a><a href="#evidence">Evidence</a><a href="#method">Methodology</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="heading">
+      <p class="eyebrow">Quantum Y2K Event Clock</p>
+      <h1 id="heading">How long until Q-Day?</h1>
+      <p class="lede">Q-Day is the point when a quantum computer could break widely used public-key cryptography within a practical time. Each clock models a specific 24-hour benchmark.</p>
+      <p id="status" role="status">Loading forecast…</p>
+    </section>
+
+    <section class="panel clock" id="forecast" aria-labelledby="clock-title" hidden>
+      <div class="forecast-target">
+        <p class="forecast-target-label">Forecast target</p>
+        <div id="forecast-targets" class="choices forecast-targets" role="group" aria-label="Forecast target"></div>
+        <p id="forecast-definition" class="forecast-target-definition"></p>
+        <p id="forecast-caveat" class="forecast-target-roadmap" hidden></p>
+      </div>
+      <div class="clock-top">
+        <h2 id="clock-title">Median countdown</h2>
+        <div class="choices" role="group" aria-label="Countdown percentile">
+          <button type="button" data-p="10" aria-pressed="false">P10</button>
+          <button type="button" data-p="50" aria-pressed="true">P50</button>
+          <button type="button" data-p="90" aria-pressed="false">P90</button>
+        </div>
+      </div>
+      <div class="digits">
+        <div><span id="years">–</span><small>Years</small></div>
+        <div><span id="days">–</span><small>Days</small></div>
+        <div><span id="hours">–</span><small>Hours</small></div>
+        <div><span id="minutes">–</span><small>Minutes</small></div>
+        <div><span id="seconds">–</span><small>Seconds</small></div>
+      </div>
+      <div class="clock-foot"><p id="target"></p><a href="#movement" id="clock-movement"></a></div>
+    </section>
+
+    <section class="panel distribution" id="distribution" aria-labelledby="curve-title" hidden>
+      <div class="chart-header">
+        <div><h2 id="curve-title">Probability by year</h2><p id="curve-scope"></p></div>
+        <div class="year-picker"><label for="year">Forecast year</label><output id="year-value" for="year"></output></div>
+      </div>
+      <canvas id="curve" aria-hidden="true"></canvas>
+      <input id="year" type="range" aria-label="Forecast year">
+      <div id="checks" class="checks"></div>
+    </section>
+
+    <section class="panel" id="movement" aria-labelledby="movement-title" hidden>
+      <h2 id="movement-title">What moved the clock?</h2>
+      <p class="movement-result" id="movement-result"></p>
+      <p id="comparison"></p>
+      <ul id="changes" class="signals"></ul>
+      <details id="review-panel">
+        <summary id="review-summary">Reviewed developments</summary>
+        <div id="reviews" class="reviews"></div>
+      </details>
+      <details id="history-panel"><summary>Recent forecast history</summary><ul id="history" class="signals"></ul></details>
+    </section>
+
+    <section class="panel readiness" id="readiness" aria-labelledby="readiness-title">
+      <h2 id="readiness-title">Post-quantum readiness</h2>
+      <p>Tracked projects only. Each bar shows the share of checks documented for the project’s current stage.</p>
+      <p id="readiness-status" class="readiness-status" role="status">Loading readiness milestones…</p>
+      <div id="readiness-cards" class="readiness-cards"></div>
+      <details id="readiness-timeline" class="readiness-timeline" hidden>
+        <summary>Authority migration targets vs. Q-Day</summary>
+        <p>We monitor multiple regulators, standards bodies, and protocol authorities for published post-quantum migration targets.</p>
+        <ul class="timeline-key" aria-label="Timeline legend">
+          <li class="key-band">P10–P90 forecast range</li>
+          <li class="key-median">P50 median</li>
+          <li class="key-published">Verified deadline</li>
+          <li class="key-estimate">Standards milestone</li>
+        </ul>
+        <div id="readiness-timeline-rows"></div>
+        <p id="readiness-forecast-dates" class="readiness-forecast-dates"></p>
+      </details>
+    </section>
+
+    <section class="panel evidence" id="evidence" aria-labelledby="evidence-title" hidden>
+      <div class="feed-header">
+        <div>
+          <h2 id="evidence-title">Discovery feeds</h2>
+          <p id="evidence-summary"></p>
+          <p>Shared across both clocks. Discoveries only affect a forecast after evidence review.</p>
+        </div>
+        <details class="feed-sources">
+          <summary>Feed status</summary>
+          <ul id="sources" class="sources"></ul>
+        </details>
+      </div>
+      <div id="feed-filters" class="feed-filters" role="group" aria-label="Filter discoveries by source"></div>
+      <p id="feed-count" class="feed-count" role="status"></p>
+      <ul id="signals" class="feed-list" aria-label="Discoveries"></ul>
+      <button id="feed-more" class="feed-more" type="button" hidden>Show more</button>
+    </section>
+
+    <section class="panel method" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How the clock works</h2>
+      <p>The starting curve fits the midpoints of the Global Risk Institute and evolutionQ survey ranges at 10 and 15 years. The probabilities shown are model estimates. <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Read the survey</a></p>
+      <p>A reviewed resource estimate can move its target’s date if its physical-qubit requirement is comparable to an earlier estimate at the same 24-hour benchmark. The review records the sources, matching assumptions and calculation. Papers, press coverage and social posts can surface discoveries for review.</p>
+      <details><summary>How the P-256 scenario is calculated</summary>
+        <p>The scenario starts from the RSA-2048 survey curve and uses the physical-qubit ratio in a 2020 study that estimated both targets under a 24-hour benchmark. The model converts that ratio into time shifts at one, two, and four years per doubling, then averages the shifted curves. Later hardware models can reverse the order of the targets. The P-256 dates depend on this specific comparison and the uncalibrated scaling assumptions.</p>
+      </details>
+      <details><summary>Model assumptions and daily updates</summary>
+        <p>The fixed log-logistic baseline is anchored on March 9, 2026, with 38.5% probability at year 10 and 60.5% at year 15. For each target, we convert reviewed qubit-count revisions into doublings with log₂(new ÷ previous), sum them, and cap the adjustment at four doublings in either direction. The forecast averages time-shifted curves using equally weighted assumptions of one, two and four years per doubling, then conditions on the benchmark being unmet at the survey date. The scaling assumptions are uncalibrated.</p>
+        <p>The updater collects discoveries through the last complete UTC day. Approved evidence is recorded separately. Without a change in approved inputs, the forecast dates stay fixed and the countdown continues. When multiple inputs change, the displayed contributions are computed in evidence-ID order and sum to the total; individual contributions can depend on that order. P10, P50 and P90 show the dates by which the model estimates a 10%, 50% and 90% chance of reaching the selected benchmark. The chart samples the forecast on January 1 of each year.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">Qy2kClock <span>·</span> Experimental forecast</footer>
+</body>
+</html>

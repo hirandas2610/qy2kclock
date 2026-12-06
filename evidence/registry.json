@@ -1,0 +1,73 @@
+{
+  "xAccounts": {
+    "Quantinuum": "https://x.com/QuantinuumQC",
+    "Google Quantum AI": "https://x.com/GoogleQuantumAI",
+    "IBM Research": "https://x.com/IBMResearch"
+  },
+  "reviews": [
+    {
+      "id": "helios-real-time-decoding",
+      "day": "2026-12-01",
+      "title": "Quantinuum demonstrates real-time decoding of logical operations",
+      "source": "Brown et al. · arXiv",
+      "kind": "experimental_preprint",
+      "url": "https://arxiv.org/abs/2612.02257v1",
+      "measurement": "The experiment encoded eight logical data qubits in a 30-qubit code block on Helios and used a GPU for real-time decoding.",
+      "reason": "This demonstrates an error-correction technique. It supplies no comparable end-to-end 24-hour RSA-2048 resource estimate."
+    },
+    {
+      "id": "willow-below-threshold",
+      "day": "2024-12-09",
+      "title": "Willow demonstrates below-threshold quantum error correction",
+      "source": "Google Quantum AI and Collaborators · Nature (PDF)",
+      "kind": "peer_reviewed",
+      "url": "https://www.nature.com/articles/s41586-024-08449-y.pdf#page=1",
+      "measurement": "The distance-7 logical memory reported a 0.143% logical error rate per error-correction cycle.",
+      "reason": "This predates the survey baseline. A logical memory experiment also measures a different workload from a full RSA-2048 resource estimate."
+    },
+    {
+      "id": "paired-rsa-p256-2020",
+      "target": "P-256",
+      "day": "2020-04-30",
+      "title": "Matched 24-hour resource comparison",
+      "source": "Gheorghiu and Mosca / GRI",
+      "kind": "technical_report",
+      "url": "https://globalriskinstitute.org/publication/gri-quantum-risk-assessment-report-part-5-a-resource-estimation-framework-for-quantum-attacks-against-cryptographic-functions-recent-developments/",
+      "measurement": "The study estimates 1.17 million physical qubits for RSA-2048 and 7.43 million for P-256 in under 24 hours under its model.",
+      "reason": "The ratio anchors the illustrative P-256 scenario. It describes the study's hardware assumptions."
+    },
+    {
+      "id": "atomic-qubits-p256-2026",
+      "target": "P-256",
+      "day": "2026-03-30",
+      "title": "Neutral-atom estimates change the relative ordering",
+      "source": "2026 neutral-atom preprint",
+      "kind": "modeling_preprint",
+      "url": "https://arxiv.org/abs/2603.28627",
+      "measurement": "The preprint estimates P-256 could take days on one modeled neutral-atom system, with RSA-2048 taking longer on the same system.",
+      "reason": "The architecture and runtime differ from the 24-hour comparison. The result is a sensitivity warning for the scenario."
+    },
+    {
+      "id": "haner-p256-circuits",
+      "target": "P-256",
+      "day": "2020-01-27",
+      "title": "Improved elliptic-curve quantum circuit estimates",
+      "source": "Häner et al.",
+      "kind": "peer_reviewed",
+      "url": "https://arxiv.org/abs/2001.09580",
+      "measurement": "The study estimates logical circuit costs and explores trade-offs between qubits and runtime.",
+      "reason": "Logical circuit costs alone do not establish a comparable end-to-end physical-qubit estimate."
+    }
+  ],
+  "researchWatchlist": {
+    "Quantinuum": "https://www.quantinuum.com/news/blog",
+    "Google Quantum AI": "https://research.google/blog/label/quantum/",
+    "IBM Quantum": "https://www.ibm.com/quantum/blog"
+  },
+  "p256Bridge": {
+    "source": "Gheorghiu and Mosca (2020)",
+    "url": "https://globalriskinstitute.org/publication/gri-quantum-risk-assessment-report-part-5-a-resource-estimation-framework-for-quantum-attacks-against-cryptographic-functions-recent-developments/",
+    "rsaQubits": 1170000,
+    "p256Qubits": 7430000
+  }
+}

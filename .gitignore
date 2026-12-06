@@ -1,0 +1,21 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.venv/
+
+# Local browser QA copies and feed snapshots
+/qa-browser/
+
+# Temporary updater output and run logs
+*.tmp
+*.log
+
+# Local environment configuration
+/.env
+/.env.*
+!/.env.example
+
+# OS metadata
+Thumbs.db
+.DS_Store

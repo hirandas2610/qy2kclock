@@ -1,0 +1,525 @@
+{
+  "model": "2.0",
+  "asOf": "2026-12-05",
+  "evidenceDay": "2026-12-04",
+  "trackingSince": "2026-12-04",
+  "report": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+  "sources": {
+    "arXiv": "checked",
+    "Phys.org": "checked",
+    "Bluesky": "checked",
+    "Quantinuum": "checked",
+    "Google Quantum AI": "checked",
+    "IBM Quantum": "checked"
+  },
+  "evidence": [
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rt2ugv2a",
+      "paper": "2612.06277",
+      "day": "2026-12-04",
+      "source": "Bluesky",
+      "title": "Habitamu Y. Walelign, Lokendra S. Dhami, John M. Nichol: Extracting interfacial defect densities in Si/SiGe spin-qubit structures using bias cooling https://arxiv.org/abs/2612.06277 https://arxiv.org/pdf/2612.06277 https://arxiv.org/html/26",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rt2ugv2a"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rjp6lv2a",
+      "paper": "2612.06168",
+      "day": "2026-12-04",
+      "source": "Bluesky",
+      "title": "Hussain Billah, Nasrullah Masud, Md Murad Hossain Sarker: From Qubit Readout to DRBG Seed: A Per-Backend, Held-Out Entropy Account of a Cloud Quantum Randomness Service on Superconducting Har... https://arxiv.org/abs/2612.06168 https://arxi",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rjp6lv2a"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rinw7a2l",
+      "paper": "2612.06131",
+      "day": "2026-12-04",
+      "source": "Bluesky",
+      "title": "Peixue Wu: Constructive examples of superadditivity of classical communication via quantum error correcting codes https://arxiv.org/abs/2612.06131 https://arxiv.org/pdf/2612.06131 https://arxiv.org/html/2612.06131",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rinw7a2l"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7r35p4m2k",
+      "paper": "2612.05841",
+      "day": "2026-12-04",
+      "source": "Bluesky",
+      "title": "Ji-Chong Yang, Yu Shi: Leggett inequality is violated by a two-qubit pure state if and only if its concurrence is larger than 0.8960 https://arxiv.org/abs/2612.05841 https://arxiv.org/pdf/2612.05841 https://arxiv.org/html/2612.05841",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7r35p4m2k"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7quw7hx2o",
+      "paper": "2612.05713",
+      "day": "2026-12-04",
+      "source": "Bluesky",
+      "title": "Ricardo Puebla, Fernando J. G\\'omez-Ruiz, Erik Torrontegui: Quantum computer simulation of critical mean-field systems: Third-order exceptional point and Kibble-Zurek mechanism https://arxiv.org/abs/2612.05713 https://arxiv.org/pdf/2612.057",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7quw7hx2o"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7q5ytkm24",
+      "paper": "2612.04949",
+      "day": "2026-12-04",
+      "source": "Bluesky",
+      "title": "Chikara Shinei: Spin decoherence sources of room-temperature oxygen-vacancy qubits in 4H-SiC: a classical spin bath validated by a Lindblad cluster-correlation expansion https://arxiv.org/abs/2612.04949 https://arxiv.org/pdf/2612.04949 http",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7q5ytkm24"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7pwpoip25",
+      "paper": "2612.04798",
+      "day": "2026-12-04",
+      "source": "Bluesky",
+      "title": "Bryan Clark, Lucas K. Wagner, Brenda M. Rubenstein: The Promise and Challenges of Quantum Computing Potential Energy Surfaces https://arxiv.org/abs/2612.04798 https://arxiv.org/pdf/2612.04798 https://arxiv.org/html/2612.04798",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7pwpoip25"
+    },
+    {
+      "id": "https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding",
+      "paper": null,
+      "day": "2026-12-02",
+      "source": "Quantinuum",
+      "title": "Quantinuum Demonstrates First Fault-Tolerant Quantum Computation Enabled by Real-Time GPU Decoding",
+      "url": "https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding"
+    },
+    {
+      "id": "https://www.quantinuum.com/press-releases/quantinuum-to-participate-in-the-ubs-30th-annual-global-technology-and-ai-conference",
+      "paper": null,
+      "day": "2026-11-30",
+      "source": "Quantinuum",
+      "title": "Quantinuum to Participate in the UBS 30 th Annual Global Technology and AI Conference",
+      "url": "https://www.quantinuum.com/press-releases/quantinuum-to-participate-in-the-ubs-30th-annual-global-technology-and-ai-conference"
+    }
+  ],
+  "pendingEvidence": [],
+  "reviews": [
+    {
+      "id": "helios-real-time-decoding",
+      "day": "2026-12-01",
+      "title": "Quantinuum demonstrates real-time decoding of logical operations",
+      "source": "Brown et al. · arXiv",
+      "kind": "experimental_preprint",
+      "url": "https://arxiv.org/abs/2612.02257v1",
+      "measurement": "The experiment encoded eight logical data qubits in a 30-qubit code block on Helios and used a GPU for real-time decoding.",
+      "reason": "This demonstrates an error-correction technique. It supplies no comparable end-to-end 24-hour RSA-2048 resource estimate.",
+      "typeLabel": "Experimental preprint"
+    },
+    {
+      "id": "willow-below-threshold",
+      "day": "2024-12-09",
+      "title": "Willow demonstrates below-threshold quantum error correction",
+      "source": "Google Quantum AI and Collaborators · Nature (PDF)",
+      "kind": "peer_reviewed",
+      "url": "https://www.nature.com/articles/s41586-024-08449-y.pdf#page=1",
+      "measurement": "The distance-7 logical memory reported a 0.143% logical error rate per error-correction cycle.",
+      "reason": "This predates the survey baseline. A logical memory experiment also measures a different workload from a full RSA-2048 resource estimate.",
+      "typeLabel": "Peer-reviewed research"
+    }
+  ],
+  "xAccounts": {
+    "Quantinuum": "https://x.com/QuantinuumQC",
+    "Google Quantum AI": "https://x.com/GoogleQuantumAI",
+    "IBM Research": "https://x.com/IBMResearch"
+  },
+  "researchWatchlist": {
+    "Quantinuum": "https://www.quantinuum.com/news/blog",
+    "Google Quantum AI": "https://research.google/blog/label/quantum/",
+    "IBM Quantum": "https://www.ibm.com/quantum/blog"
+  },
+  "comparisonInputs": {},
+  "modelInputs": {},
+  "movement": {
+    "previousMedian": "2038-07-21",
+    "days": 0,
+    "items": []
+  },
+  "history": [
+    {
+      "day": "2026-12-05",
+      "median": "2038-07-21",
+      "days": 0
+    }
+  ],
+  "quantiles": {
+    "10": "2030-10-03",
+    "25": "2033-09-14",
+    "50": "2038-07-21",
+    "75": "2046-07-12",
+    "90": "2059-08-27"
+  },
+  "curve": [
+    {
+      "day": "2026-03-09",
+      "p": 0.0
+    },
+    {
+      "day": "2027-01-01",
+      "p": 0.002477
+    },
+    {
+      "day": "2028-01-01",
+      "p": 0.014291
+    },
+    {
+      "day": "2029-01-01",
+      "p": 0.036835
+    },
+    {
+      "day": "2030-01-01",
+      "p": 0.069535
+    },
+    {
+      "day": "2031-01-01",
+      "p": 0.110991
+    },
+    {
+      "day": "2032-01-01",
+      "p": 0.159147
+    },
+    {
+      "day": "2033-01-01",
+      "p": 0.211857
+    },
+    {
+      "day": "2034-01-01",
+      "p": 0.266604
+    },
+    {
+      "day": "2035-01-01",
+      "p": 0.321598
+    },
+    {
+      "day": "2036-01-01",
+      "p": 0.375312
+    },
+    {
+      "day": "2037-01-01",
+      "p": 0.426784
+    },
+    {
+      "day": "2038-01-01",
+      "p": 0.47502
+    },
+    {
+      "day": "2039-01-01",
+      "p": 0.519774
+    },
+    {
+      "day": "2040-01-01",
+      "p": 0.560902
+    },
+    {
+      "day": "2041-01-01",
+      "p": 0.598529
+    },
+    {
+      "day": "2042-01-01",
+      "p": 0.632593
+    },
+    {
+      "day": "2043-01-01",
+      "p": 0.663415
+    },
+    {
+      "day": "2044-01-01",
+      "p": 0.691243
+    },
+    {
+      "day": "2045-01-01",
+      "p": 0.716403
+    },
+    {
+      "day": "2046-01-01",
+      "p": 0.739018
+    },
+    {
+      "day": "2047-01-01",
+      "p": 0.759407
+    },
+    {
+      "day": "2048-01-01",
+      "p": 0.777802
+    },
+    {
+      "day": "2049-01-01",
+      "p": 0.794457
+    },
+    {
+      "day": "2050-01-01",
+      "p": 0.809474
+    },
+    {
+      "day": "2051-01-01",
+      "p": 0.823071
+    },
+    {
+      "day": "2052-01-01",
+      "p": 0.835402
+    },
+    {
+      "day": "2053-01-01",
+      "p": 0.846634
+    },
+    {
+      "day": "2054-01-01",
+      "p": 0.856826
+    },
+    {
+      "day": "2055-01-01",
+      "p": 0.866118
+    },
+    {
+      "day": "2056-01-01",
+      "p": 0.874603
+    },
+    {
+      "day": "2057-01-01",
+      "p": 0.882387
+    },
+    {
+      "day": "2058-01-01",
+      "p": 0.889501
+    },
+    {
+      "day": "2059-01-01",
+      "p": 0.896032
+    },
+    {
+      "day": "2060-01-01",
+      "p": 0.902039
+    }
+  ],
+  "p256": {
+    "asOf": "2026-12-05",
+    "reviews": [
+      {
+        "id": "atomic-qubits-p256-2026",
+        "target": "P-256",
+        "day": "2026-03-30",
+        "title": "Neutral-atom estimates change the relative ordering",
+        "source": "2026 neutral-atom preprint",
+        "kind": "modeling_preprint",
+        "url": "https://arxiv.org/abs/2603.28627",
+        "measurement": "The preprint estimates P-256 could take days on one modeled neutral-atom system, with RSA-2048 taking longer on the same system.",
+        "reason": "The architecture and runtime differ from the 24-hour comparison. The result is a sensitivity warning for the scenario.",
+        "typeLabel": "Modeling preprint"
+      },
+      {
+        "id": "paired-rsa-p256-2020",
+        "target": "P-256",
+        "day": "2020-04-30",
+        "title": "Matched 24-hour resource comparison",
+        "source": "Gheorghiu and Mosca / GRI",
+        "kind": "technical_report",
+        "url": "https://globalriskinstitute.org/publication/gri-quantum-risk-assessment-report-part-5-a-resource-estimation-framework-for-quantum-attacks-against-cryptographic-functions-recent-developments/",
+        "measurement": "The study estimates 1.17 million physical qubits for RSA-2048 and 7.43 million for P-256 in under 24 hours under its model.",
+        "reason": "The ratio anchors the illustrative P-256 scenario. It describes the study's hardware assumptions.",
+        "typeLabel": "Institutional technical report"
+      },
+      {
+        "id": "haner-p256-circuits",
+        "target": "P-256",
+        "day": "2020-01-27",
+        "title": "Improved elliptic-curve quantum circuit estimates",
+        "source": "Häner et al.",
+        "kind": "peer_reviewed",
+        "url": "https://arxiv.org/abs/2001.09580",
+        "measurement": "The study estimates logical circuit costs and explores trade-offs between qubits and runtime.",
+        "reason": "Logical circuit costs alone do not establish a comparable end-to-end physical-qubit estimate.",
+        "typeLabel": "Peer-reviewed research"
+      }
+    ],
+    "comparisonInputs": {},
+    "modelInputs": {},
+    "movement": {
+      "previousMedian": "2045-03-12",
+      "days": 0,
+      "items": []
+    },
+    "history": [
+      {
+        "day": "2026-12-05",
+        "median": "2045-03-12",
+        "days": 0
+      }
+    ],
+    "quantiles": {
+      "10": "2035-09-24",
+      "25": "2039-09-06",
+      "50": "2045-03-12",
+      "75": "2053-05-03",
+      "90": "2066-05-07"
+    },
+    "curve": [
+      {
+        "day": "2026-03-09",
+        "p": 0.0
+      },
+      {
+        "day": "2027-01-01",
+        "p": 0.0
+      },
+      {
+        "day": "2028-01-01",
+        "p": 0.0
+      },
+      {
+        "day": "2029-01-01",
+        "p": 2e-05
+      },
+      {
+        "day": "2030-01-01",
+        "p": 0.001755
+      },
+      {
+        "day": "2031-01-01",
+        "p": 0.00687
+      },
+      {
+        "day": "2032-01-01",
+        "p": 0.01579
+      },
+      {
+        "day": "2033-01-01",
+        "p": 0.03057
+      },
+      {
+        "day": "2034-01-01",
+        "p": 0.051525
+      },
+      {
+        "day": "2035-01-01",
+        "p": 0.077956
+      },
+      {
+        "day": "2036-01-01",
+        "p": 0.108709
+      },
+      {
+        "day": "2037-01-01",
+        "p": 0.142554
+      },
+      {
+        "day": "2038-01-01",
+        "p": 0.179645
+      },
+      {
+        "day": "2039-01-01",
+        "p": 0.220516
+      },
+      {
+        "day": "2040-01-01",
+        "p": 0.264332
+      },
+      {
+        "day": "2041-01-01",
+        "p": 0.31019
+      },
+      {
+        "day": "2042-01-01",
+        "p": 0.35676
+      },
+      {
+        "day": "2043-01-01",
+        "p": 0.403135
+      },
+      {
+        "day": "2044-01-01",
+        "p": 0.448411
+      },
+      {
+        "day": "2045-01-01",
+        "p": 0.491971
+      },
+      {
+        "day": "2046-01-01",
+        "p": 0.533044
+      },
+      {
+        "day": "2047-01-01",
+        "p": 0.571413
+      },
+      {
+        "day": "2048-01-01",
+        "p": 0.606908
+      },
+      {
+        "day": "2049-01-01",
+        "p": 0.639582
+      },
+      {
+        "day": "2050-01-01",
+        "p": 0.669322
+      },
+      {
+        "day": "2051-01-01",
+        "p": 0.696358
+      },
+      {
+        "day": "2052-01-01",
+        "p": 0.720866
+      },
+      {
+        "day": "2053-01-01",
+        "p": 0.7431
+      },
+      {
+        "day": "2054-01-01",
+        "p": 0.763145
+      },
+      {
+        "day": "2055-01-01",
+        "p": 0.781263
+      },
+      {
+        "day": "2056-01-01",
+        "p": 0.797646
+      },
+      {
+        "day": "2057-01-01",
+        "p": 0.812509
+      },
+      {
+        "day": "2058-01-01",
+        "p": 0.825934
+      },
+      {
+        "day": "2059-01-01",
+        "p": 0.83811
+      },
+      {
+        "day": "2060-01-01",
+        "p": 0.849171
+      },
+      {
+        "day": "2061-01-01",
+        "p": 0.859259
+      },
+      {
+        "day": "2062-01-01",
+        "p": 0.868427
+      },
+      {
+        "day": "2063-01-01",
+        "p": 0.876796
+      },
+      {
+        "day": "2064-01-01",
+        "p": 0.884449
+      },
+      {
+        "day": "2065-01-01",
+        "p": 0.891478
+      },
+      {
+        "day": "2066-01-01",
+        "p": 0.89791
+      },
+      {
+        "day": "2067-01-01",
+        "p": 0.903823
+      }
+    ],
+    "bridge": {
+      "source": "Gheorghiu and Mosca (2020)",
+      "url": "https://globalriskinstitute.org/publication/gri-quantum-risk-assessment-report-part-5-a-resource-estimation-framework-for-quantum-attacks-against-cryptographic-functions-recent-developments/",
+      "rsaQubits": 1170000,
+      "p256Qubits": 7430000
+    }
+  }
+}

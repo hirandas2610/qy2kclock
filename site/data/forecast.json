@@ -1,7 +1,7 @@
 {
   "model": "2.0",
-  "asOf": "2026-12-05",
-  "evidenceDay": "2026-12-04",
+  "asOf": "2026-12-06",
+  "evidenceDay": "2026-12-05",
   "trackingSince": "2026-12-04",
   "report": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
   "sources": {
@@ -13,6 +13,14 @@
     "IBM Quantum": "checked"
   },
   "evidence": [
+    {
+      "id": "https://www.quantinuum.com/press-releases/uk-government-selects-quantinuum-to-advance-fault-tolerant-quantum-computing",
+      "paper": null,
+      "day": "2026-12-05",
+      "source": "Quantinuum",
+      "title": "UK Government Selects Quantinuum to Advance Fault-Tolerant Quantum Computing ‍",
+      "url": "https://www.quantinuum.com/press-releases/uk-government-selects-quantinuum-to-advance-fault-tolerant-quantum-computing"
+    },
     {
       "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rt2ugv2a",
       "paper": "2612.06277",
@@ -87,6 +95,16 @@
     }
   ],
   "pendingEvidence": [],
+  "xAccounts": {
+    "Quantinuum": "https://x.com/QuantinuumQC",
+    "Google Quantum AI": "https://x.com/GoogleQuantumAI",
+    "IBM Research": "https://x.com/IBMResearch"
+  },
+  "researchWatchlist": {
+    "Quantinuum": "https://www.quantinuum.com/news/blog",
+    "Google Quantum AI": "https://research.google/blog/label/quantum/",
+    "IBM Quantum": "https://www.ibm.com/quantum/blog"
+  },
   "reviews": [
     {
       "id": "helios-real-time-decoding",
@@ -111,16 +129,6 @@
       "typeLabel": "Peer-reviewed research"
     }
   ],
-  "xAccounts": {
-    "Quantinuum": "https://x.com/QuantinuumQC",
-    "Google Quantum AI": "https://x.com/GoogleQuantumAI",
-    "IBM Research": "https://x.com/IBMResearch"
-  },
-  "researchWatchlist": {
-    "Quantinuum": "https://www.quantinuum.com/news/blog",
-    "Google Quantum AI": "https://research.google/blog/label/quantum/",
-    "IBM Quantum": "https://www.ibm.com/quantum/blog"
-  },
   "comparisonInputs": {},
   "modelInputs": {},
   "movement": {
@@ -129,6 +137,11 @@
     "items": []
   },
   "history": [
+    {
+      "day": "2026-12-06",
+      "median": "2038-07-21",
+      "days": 0
+    },
     {
       "day": "2026-12-05",
       "median": "2038-07-21",
@@ -285,7 +298,7 @@
     }
   ],
   "p256": {
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "reviews": [
       {
         "id": "atomic-qubits-p256-2026",
@@ -332,6 +345,11 @@
       "items": []
     },
     "history": [
+      {
+        "day": "2026-12-06",
+        "median": "2045-03-12",
+        "days": 0
+      },
       {
         "day": "2026-12-05",
         "median": "2045-03-12",
@@ -520,6 +538,16 @@
       "url": "https://globalriskinstitute.org/publication/gri-quantum-risk-assessment-report-part-5-a-resource-estimation-framework-for-quantum-attacks-against-cryptographic-functions-recent-developments/",
       "rsaQubits": 1170000,
       "p256Qubits": 7430000
+    }
+  },
+  "readinessTargets": {
+    "targets": {},
+    "sources": {
+      "Reserve Bank of India": "no explicit date found",
+      "Federal Reserve Board": "no explicit date found",
+      "TRAI": "no explicit date found",
+      "FCC": "no explicit date found",
+      "Bitcoin BIPs": "no explicit date found"
     }
   }
 }

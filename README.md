@@ -29,13 +29,13 @@ Think of each clock as a weather forecast for its target. **P50** is the date by
 
 The P-256 clock starts from the same survey curve and adjusts it using a 2020 study that estimated both tasks on the same hardware model. The P-256 dates are exploratory and depend on the assumed hardware. A newer modeling preprint shows that different assumptions can change which task becomes practical first. [Paired resource estimates](https://globalriskinstitute.org/publication/gri-quantum-risk-assessment-report-part-5-a-resource-estimation-framework-for-quantum-attacks-against-cryptographic-functions-recent-developments/) · [Neutral-atom preprint](https://arxiv.org/abs/2603.28627)
 
-Discovery feeds are shared across both clocks. The updater collects research, announcements, and public posts through the last complete UTC day. A discovery can affect a forecast once its evidence has been reviewed and accepted for that target.
+Discovery feeds are shared across both clocks. Each run publishes research, announcements, and public posts dated through the current UTC day and checks for comparable estimates in the same run. A discovery can affect a forecast as soon as the updater verifies that its estimate matches the benchmark and the assumptions in its cited source. Unsupported documents remain in Discovery.
 
 ~~~mermaid
 flowchart TD
   A["Daily discovery from research, announcements, and public posts"] --> B["Filter and remove duplicates"]
   B --> C["Show the shared Discovery feeds"]
-  B --> D["Review the original study and compare its measurements"]
+  B --> D["Check the original estimate against its cited baseline"]
   D --> E{"Did approved inputs change for this target?"}
   E -- Yes --> F["Apply three hardware growth scenarios to the survey curve"]
   E -- No --> G["Keep the forecast dates"]
@@ -43,6 +43,12 @@ flowchart TD
   G --> H
   H --> I["Browser reads forecast.json and ticks every second"]
 ~~~
+
+### Automatic evidence approval
+
+The updater follows trusted publisher links from Discovery. The initial rules support HTML tables hosted by Quantum and Global Risk Institute. Candidate tables need explicit columns for the target, runtime in hours, physical qubits, architecture, physical error rate, cycle time in nanoseconds, and success probability. A `Previous estimate` column must link to the earlier publisher document. Both documents must supply matching assumptions for the same 24-hour benchmark. PDFs, preprints, and estimates embedded in prose remain in Discovery under the current rules.
+
+Each target keeps one automatic estimate chain starting from a source dated on or before the survey baseline. A later report must cite the active estimate to replace it. The forecast uses the total change from the original baseline so successive revisions cannot be counted twice. Existing registry comparisons take precedence for their target. The dashboard displays the inputs and source links under **Reviewed developments**. The versioned evidence rules also record reasons in Discovery when a comparison is accepted, unsupported, or blocked by missing source data. Supported tables normalize explicit units such as hours and days, nanoseconds and microseconds, and fractions and percentages. Unit conversion preserves the 24-hour benchmark and exact matching of stated assumptions.
 
 ## How project readiness works
 
@@ -68,7 +74,7 @@ python -m unittest discover -s tests -t .
 - **Dashboard:** HTML, CSS, JavaScript, and the JSON snapshots live in [site/](site/).
 - **Sources and model:** Source collection starts in [scripts/update.py](scripts/update.py). Approved clock evidence lives in [evidence/registry.json](evidence/registry.json), and the probability model lives in [scripts/model.py](scripts/model.py).
 - **Tests:** [tests/](tests/) covers forecasting, announcement parsing, and authority deadline collection. The tests use sample data and run without network access.
-- **Readiness:** Update reviewed project checks and standards milestones in [site/data/readiness.json](site/data/readiness.json). The daily deadline collector is in [scripts/readiness_targets.py](scripts/readiness_targets.py).
+- **Readiness:** Update reviewed project checks and standards milestones in [site/data/readiness.json](site/data/readiness.json). The daily deadline collector is in [scripts/readiness_targets.py](scripts/readiness_targets.py). [Project checks](scripts/project_readiness.py) also refresh Cloudflare visitor-to-edge TLS and Bitcoin BIP 360. When a source fails, the dashboard retains its last verified evidence and shows the failed check date. BIS and GSMA use reviewed evidence snapshots.
 
 For free hosting, publish the static site through GitHub Pages after testing. Set **Pages → Build and deployment** to **GitHub Actions**, then run **Update and publish qy2kclock**. The supplied workflow refreshes and publishes the snapshot daily at 08:37 UTC. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 

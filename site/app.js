@@ -187,16 +187,27 @@ function showEvidence(snapshot) {
     url,
   })));
   const entries = [...announcements, ...posts].sort((a, b) => b.day.localeCompare(a.day));
-  const primaryPapers = new Set(entries.filter((entry) => entry.source === "arXiv").map((entry) => entry.paper));
   const filters = byId("feed-filters");
-  const list = byId("signals");
-  const more = byId("feed-more");
-  const pageSize = 6;
-  let visible = pageSize;
+  const results = byId("signals");
+  const search = byId("feed-search");
+  const date = byId("feed-date");
+  const previous = byId("feed-previous");
+  const next = byId("feed-next");
+  const pageSize = 12;
+  const buttons = new Map();
+  let selectedSource = "All";
+  let page = 0;
 
-  function forSource(source) {
+  for (const day of new Set(entries.map((entry) => entry.day))) {
+    const option = document.createElement("option");
+    option.value = day;
+    option.textContent = formatDay(day);
+    date.append(option);
+  }
+
+  function forSource(source, candidates, primaryPapers) {
     const seen = new Set();
-    return entries.filter((entry) => {
+    return candidates.filter((entry) => {
       if (source === "All" ? entry.source === "X" : entry.source !== source) return false;
       if (source === "All" && entry.source === "Bluesky" && entry.paper && primaryPapers.has(entry.paper)) return false;
       const key = entry.paper || entry.id;
@@ -206,29 +217,64 @@ function showEvidence(snapshot) {
     });
   }
 
-  function render(items, source) {
-    list.replaceChildren();
-    for (const entry of items.slice(0, visible)) {
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const candidates = entries.filter((entry) =>
+      (!date.value || entry.day === date.value) && discoveryTitle(entry).toLowerCase().includes(query));
+    const primaryPapers = new Set(candidates.filter((entry) => entry.source === "arXiv").map((entry) => entry.paper));
+    const items = forSource(selectedSource, candidates, primaryPapers);
+    for (const [source, button] of buttons) {
+      button.textContent = source + " · " + forSource(source, candidates, primaryPapers).length;
+    }
+
+    const offset = page * pageSize;
+    const end = Math.min(offset + pageSize, items.length);
+    results.replaceChildren();
+    let list;
+    let lastDay;
+    for (const entry of items.slice(offset, end)) {
+      if (entry.day !== lastDay) {
+        const heading = document.createElement("h3");
+        heading.className = "feed-date-heading";
+        const time = document.createElement("time");
+        time.dateTime = entry.day;
+        time.textContent = formatDay(entry.day) + " UTC";
+        heading.append(time);
+        list = document.createElement("ul");
+        list.className = "feed-list";
+        results.append(heading, list);
+        lastDay = entry.day;
+      }
       const item = document.createElement("li");
       const meta = document.createElement("p");
       meta.className = "feed-meta";
       const badge = document.createElement("span");
       badge.className = "feed-badge";
       badge.textContent = entry.source === "X" ? "X · " + entry.publisher : entry.source;
-      const time = document.createElement("time");
-      time.dateTime = entry.day;
-      time.textContent = formatDay(entry.day);
-      meta.append(badge, time);
+      meta.append(badge);
 
-      const heading = document.createElement("h3");
-      let title = entry.title.replace(/https?:\/\/\S.*$/u, "").trim();
-      if (entry.source === "Bluesky" && entry.paper && title.includes(": ")) {
-        title = title.slice(title.indexOf(": ") + 2);
-      }
+      const heading = document.createElement("h4");
+      const title = discoveryTitle(entry);
       const paper = /^\d{4}\.\d{4,5}$/.test(entry.paper) ? "https://arxiv.org/abs/" + entry.paper : null;
       const primary = entry.primaryUrl || paper;
       addLink(heading, title || "View discovery", primary || entry.url);
       item.append(meta, heading);
+      const decision = snapshot.evidenceDecisions?.[entry.paper || entry.id];
+      if (decision) {
+        const detail = document.createElement("p");
+        detail.className = "feed-decision";
+        if (decision.status === "approved") {
+          const impacts = decision.targets.map((target) => {
+            const forecast = target === "P-256" ? snapshot.p256 : snapshot;
+            return target + " · " + movementText(forecast?.movement.items.find((change) =>
+              change.automatic && change.url === forecast.modelInputs["auto:" + target]?.url)?.days);
+          });
+          detail.textContent = "Approved evidence · " + impacts.join(" / ");
+        } else {
+          detail.textContent = "Discovery only · " + decision.reason;
+        }
+        item.append(detail);
+      }
       if (entry.xPosts?.length || (primary && primary !== entry.url && entry.source === "Bluesky")) {
         const links = document.createElement("div");
         links.className = "feed-links";
@@ -246,32 +292,44 @@ function showEvidence(snapshot) {
 
     const count = byId("feed-count");
     count.textContent = items.length
-      ? "Showing " + Math.min(visible, items.length) + " of " + items.length + (items.length === 1 ? " discovery" : " discoveries")
-      : source === "X" ? "No public X posts were linked from the collected announcements."
-      : source === "All" ? "No discoveries in this snapshot." : "No discoveries from " + source + " in this snapshot.";
-    more.hidden = visible >= items.length;
+      ? "Showing " + (offset + 1) + "–" + end + " of " + items.length + (items.length === 1 ? " discovery" : " discoveries")
+      : query || date.value ? "No discoveries match these filters."
+      : selectedSource === "X" ? "No public X posts were linked from the collected announcements."
+      : selectedSource === "All" ? "No discoveries in this snapshot." : "No discoveries from " + selectedSource + " in this snapshot.";
+    byId("feed-pagination").hidden = items.length <= pageSize;
+    previous.disabled = page === 0;
+    next.disabled = end >= items.length;
+  }
+
+  function resetPage() {
+    page = 0;
+    render();
   }
 
   for (const source of ["All", ...Object.keys(snapshot.sources), "X"]) {
-    const items = forSource(source);
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = source + " · " + items.length;
     button.setAttribute("aria-pressed", String(source === "All"));
     button.addEventListener("click", () => {
-      for (const filter of filters.children) filter.setAttribute("aria-pressed", String(filter === button));
-      visible = pageSize;
-      show(items, source);
+      selectedSource = source;
+      for (const filter of buttons.values()) filter.setAttribute("aria-pressed", String(filter === button));
+      resetPage();
     });
+    buttons.set(source, button);
     filters.append(button);
   }
 
-  function show(items, source) {
-    render(items, source);
-    more.onclick = () => { visible += pageSize; render(items, source); };
-  }
+  search.addEventListener("input", resetPage);
+  date.addEventListener("change", resetPage);
+  previous.addEventListener("click", () => { page -= 1; render(); });
+  next.addEventListener("click", () => { page += 1; render(); });
+  render();
+}
 
-  show(forSource("All"), "All");
+function discoveryTitle(entry) {
+  const title = entry.title.replace(/https?:\/\/\S.*$/u, "").trim();
+  return entry.source === "Bluesky" && entry.paper && title.includes(": ")
+    ? title.slice(title.indexOf(": ") + 2) : title;
 }
 
 function movementText(days) {
@@ -365,9 +423,19 @@ function showMovement(snapshot) {
     const label = document.createElement("strong");
     label.className = "impact";
     label.textContent = entry.url === snapshot.bridge?.url ? "Scenario anchor. " :
+      entry.automatic ? "Automatically approved. " :
       "doublings" in entry ? "Used in forecast. " : "No timer impact. ";
     reason.append(label, entry.reason);
     card.append(meta, title, measurement, reason);
+    if (entry.automatic) {
+      const details = document.createElement("p");
+      details.textContent = entry.comparison.matchedConditions;
+      card.append(details);
+      addLink(card, "Baseline estimate", entry.comparison.previousUrl);
+      if (entry.supersedesUrl !== entry.comparison.previousUrl) {
+        addLink(card, "Superseded estimate", entry.supersedesUrl);
+      }
+    }
     addLink(card, entry.source, entry.url);
     byId("reviews").append(card);
   }
@@ -458,14 +526,21 @@ function showReadinessTimeline(domains, authorityTargets, snapshot) {
   byId("readiness-timeline").hidden = false;
 }
 
-async function loadReadiness() {
+async function loadReadiness(projects = {}) {
   const status = byId("readiness-status");
   const cards = byId("readiness-cards");
   try {
     const response = await fetch("data/readiness.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Readiness request failed");
     const data = await response.json();
-    for (const domain of data.domains) {
+    for (const base of data.domains) {
+      const tracked = Object.hasOwn(projects, base.tracker) ? projects[base.tracker] : null;
+      const domain = tracked?.verifiedOn ? {
+        ...base, ...tracked, verifiedChecks: { ...tracked.verifiedChecks },
+      } : base;
+      if (tracked?.liveKeyAgreement && base.verifiedChecks?.uptake) {
+        domain.verifiedChecks.uptake = base.verifiedChecks.uptake;
+      }
       const card = document.createElement("article");
       card.className = "readiness-card";
       const heading = document.createElement("div");
@@ -497,6 +572,7 @@ async function loadReadiness() {
       const bar = document.createElement("progress");
       bar.className = "readiness-meter";
       bar.max = 100;
+      bar.hidden = percent === null;
       if (percent !== null) bar.value = percent;
       bar.setAttribute("aria-label", domain.name + " · " + (phase?.label || "Unknown stage") + " checklist progress");
 
@@ -523,10 +599,15 @@ async function loadReadiness() {
       observation.className = "readiness-observation";
       observation.textContent = [domain.observed, domain.observedScope, domain.observedAt].filter(Boolean).join(" · ");
       const limit = document.createElement("p");
-      limit.className = "readiness-limit";
+      limit.className = "readiness-limit info-note";
       limit.textContent = domain.limit;
-      details.append(checklist, observation, limit);
-      if (domain.url) addLink(details, domain.source, domain.url);
+      details.append(checklist);
+      if (tracked?.verifiedOn && tracked.url) addLink(details, tracked.source, tracked.url);
+      if (!tracked?.verifiedOn || base.tracker !== "bitcoin-bip360") {
+        details.append(observation);
+        if (base.url) addLink(details, base.source, base.url);
+      }
+      details.append(limit);
       card.append(heading, scope);
       if (domain.cryptography?.length) {
         const technologies = document.createElement("ul");
@@ -542,10 +623,22 @@ async function loadReadiness() {
         }
         card.append(technologies);
       }
-      card.append(stages, bar, details);
+      card.append(stages, bar);
+      if (base.tracker) {
+        const trackerStatus = document.createElement("p");
+        trackerStatus.className = "info-note";
+        const lastVerified = tracked?.verifiedOn ? "Last verified " + formatDay(tracked.verifiedOn) + " UTC."
+          : "Showing the reviewed snapshot.";
+        const status = tracked?.status === "unavailable"
+          ? "Source unavailable on " + formatDay(tracked.checkedOn) + " UTC. " + lastVerified
+          : tracked?.verifiedOn ? lastVerified : "Automatic source check pending. " + lastVerified;
+        trackerStatus.textContent = [tracked?.summary, status].filter(Boolean).join(" ");
+        card.append(trackerStatus);
+      }
+      card.append(details);
       cards.append(card);
     }
-    status.textContent = "Each documented check counts equally within its stage. Evidence snapshot " + formatDay(data.reviewedOn) + ".";
+    status.textContent = "Each documented check counts equally within its stage. Reviewed baseline " + formatDay(data.reviewedOn) + ".";
     return data;
   } catch (error) {
     status.textContent = "Readiness milestones unavailable.";
@@ -553,11 +646,13 @@ async function loadReadiness() {
   }
 }
 
-async function load(readiness) {
+async function load() {
+  let readiness;
   try {
     const response = await fetch("data/forecast.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Forecast request failed");
     const snapshot = await response.json();
+    readiness = loadReadiness(snapshot.projectReadiness);
     const rsa = { ...snapshot, label: "RSA‑2048", definition: "Break an RSA‑2048 key within 24 hours." };
     const targets = [rsa];
     if (snapshot.p256) targets.push({
@@ -606,6 +701,7 @@ async function load(readiness) {
     byId("status").textContent = state + " · " + formatDay(snapshot.asOf) + " UTC";
     return snapshot;
   } catch (error) {
+    if (!readiness) loadReadiness();
     byId("status").dataset.state = "error";
     byId("status").textContent = "Forecast unavailable. Reload to try again.";
     console.error(error);
@@ -628,4 +724,4 @@ function observePanelEntrances() {
 }
 
 observePanelEntrances();
-load(loadReadiness());
+load();

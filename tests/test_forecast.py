@@ -61,13 +61,14 @@ class ForecastTest(unittest.TestCase):
     def test_discovery_never_moves_clock(self):
         snapshot = update(DAY, {}, fixtures(), REGISTRY)
         self.assertEqual(set(snapshot["sources"].values()), {"checked"})
-        self.assertEqual(len(snapshot["evidence"]), 3)
-        self.assertEqual(len(snapshot["pendingEvidence"]), 1)
+        self.assertEqual(len(snapshot["evidence"]), 4)
+        self.assertIn(DAY.isoformat(), [entry["day"] for entry in snapshot["evidence"]])
+        self.assertEqual(snapshot["pendingEvidence"], [])
         self.assertEqual(snapshot["modelInputs"], {})
         self.assertEqual(snapshot["movement"]["days"], 0)
         self.assertEqual(update(DAY, snapshot, fixtures(), REGISTRY), snapshot)
 
-    def test_feed_failures_preserve_data_and_promote_staged_paper(self):
+    def test_feed_failures_preserve_data(self):
         snapshot = update(DAY, {}, fixtures(), REGISTRY)
         failures = {source: OSError("fixture outage") for source in fixtures()}
         following = update(date(2026, 12, 6), snapshot, failures, REGISTRY)

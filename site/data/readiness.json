@@ -3,6 +3,7 @@
   "domains": [
     {
       "name": "Technology",
+      "tracker": "cloudflare-visitor-tls",
       "stage": "production",
       "scope": "Cloudflare · Visitor-to-edge TLS",
       "limit": "This covers key exchange on this connection path. Cloudflare reports those browser connections still use classical certificates.",
@@ -95,6 +96,7 @@
     },
     {
       "name": "Crypto",
+      "tracker": "bitcoin-bip360",
       "stage": "planning",
       "scope": "Bitcoin · BIP 360 · Pay-to-Merkle-Root",
       "limit": "BIP 360 is a draft. The proposal addresses long-exposure attacks and leaves post-quantum signatures to further work.",
@@ -115,7 +117,7 @@
         },
         {
           "label": "Pay-to-Merkle-Root",
-          "role": "Draft output type",
+          "role": "Tracked output type",
           "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
         }
       ]

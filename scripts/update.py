@@ -13,8 +13,10 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
-from announcements import SITES, collect_announcements
+from announcements import Page, SITES, collect_announcements
+from auto_evidence import RULES_VERSION, approve_discoveries, primary_url, publisher_links
 from readiness_targets import WATCH, collect_target
+from project_readiness import BIP_RAW, SOURCES as PROJECT_SOURCES, refresh_project
 from model import ANCHOR, MODEL, REPORT, compare, forecast, https_host, reviewed_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +81,7 @@ def collect(source, payload, first, last):
             continue
         if not first <= day <= last:
             continue
+        raw_body = body
         title, body = clean(title), clean(body)
         if not TOPIC.search(f"{title} {body}"):
             continue
@@ -90,27 +93,33 @@ def collect(source, payload, first, last):
         paper = PAPER.search(f"{link} {body}")
         paper_id = paper[1] if paper else None
         key = f"arxiv:{paper_id}" if source == "arXiv" and paper_id else f"{parsed.hostname}{parsed.path}"
-        records.append({"id": key, "paper": paper_id, "day": day, "source": source,
-                        "title": title[:240], "url": link})
+        item = {"id": key, "paper": paper_id, "day": day, "source": source,
+                "title": title[:240], "url": link}
+        if links := publisher_links(Page(raw_body.encode()), link):
+            item["primarySources"] = links
+        records.append(item)
     return records
 
 
-def fetch(url):
+def fetch(url, *, verify_source=False):
     request = Request(url, headers={"User-Agent": "qy2kclock/1.0 (daily public research monitor)"})
     with urlopen(request, timeout=15) as response:
+        if verify_source and response.geturl() != url:
+            if not primary_url(url) or primary_url(response.geturl()) != primary_url(url):
+                raise ValueError("Evidence URL redirected to a different document")
         payload = response.read(5_000_001)
         if len(payload) > 5_000_000:
             raise ValueError("Feed exceeded size limit")
         return payload
 
 
-def update(day, previous, payloads, registry, baseline=False, announcements=None):
+def update(day, previous, payloads, registry, baseline=False, announcements=None, evidence_fetch=None):
     if previous.get("model") != MODEL:
         previous = {}
     today = day.isoformat()
-    last = (day - timedelta(days=1)).isoformat()
-    first = previous.get("trackingSince") or (None if baseline else last)
-    window = max(first or last, (day - timedelta(days=7)).isoformat())
+    yesterday = (day - timedelta(days=1)).isoformat()
+    first = previous.get("trackingSince") or (None if baseline else yesterday)
+    window = max(first or yesterday, (day - timedelta(days=7)).isoformat())
     records = {item["id"]: item for item in previous.get("evidence", []) + previous.get("pendingEvidence", [])
                if item["day"] >= ((day - timedelta(days=7)).isoformat()
                                   if item["source"] in SITES else window)}
@@ -124,7 +133,9 @@ def update(day, previous, payloads, registry, baseline=False, announcements=None
             if isinstance(payload, Exception):
                 raise payload
             for item in collect(source, payload, window, today):
-                records.setdefault(item["id"], item)
+                saved = records.setdefault(item["id"], item)
+                if item.get("primarySources"):
+                    records[item["id"]] = {**saved, "primarySources": item["primarySources"]}
             statuses[source] = "checked"
         except (OSError, ValueError, KeyError, TypeError, IndexError, ET.ParseError) as error:
             print(f"{source}: {type(error).__name__}: {error}")
@@ -144,8 +155,11 @@ def update(day, previous, payloads, registry, baseline=False, announcements=None
             for item in items:
                 records[item["id"]] = item
     ordered = sorted(records.values(), key=lambda item: (item["day"], item["id"]), reverse=True)
-    evidence = [item for item in ordered if item["day"] <= last]
+    evidence = [item for item in ordered if item["day"] <= today]
     reviews = reviewed_evidence(registry, day)
+    approved, decisions = approve_discoveries(evidence, previous, reviews, day, evidence_fetch)
+    reviews.extend(approved)
+    reviews.sort(key=lambda item: (item["day"], item["id"]), reverse=True)
     rsa = forecast_record(today, previous, reviews, "RSA-2048")
     p256 = {}
     if pair := registry.get("p256Bridge"):
@@ -156,12 +170,14 @@ def update(day, previous, payloads, registry, baseline=False, announcements=None
     return {
         "model": MODEL,
         "asOf": day.isoformat(),
-        "evidenceDay": last,
+        "evidenceDay": today,
         "trackingSince": first,
         "report": REPORT,
         "sources": statuses,
         "evidence": evidence,
-        "pendingEvidence": [item for item in ordered if item["day"] > last],
+        "evidenceRulesVersion": RULES_VERSION,
+        "evidenceDecisions": decisions,
+        "pendingEvidence": [item for item in ordered if item["day"] > today],
         "xAccounts": registry["xAccounts"],
         "researchWatchlist": registry.get("researchWatchlist", {}),
         **rsa,
@@ -202,6 +218,8 @@ def main():
     targets = {"targets": {issuer: item for issuer, item in previous.get("readinessTargets", {}).get("targets", {}).items()
                             if issuer in WATCH and item.get("domain") == WATCH[issuer][0]},
                "sources": previous.get("readinessTargets", {}).get("sources", {}).copy()}
+    projects = {project: record for project, record in previous.get("projectReadiness", {}).items()
+                if project in PROJECT_SOURCES}
     if args.fixtures:
         payloads = {source: (args.fixtures / name).read_bytes() for source, name in
                     zip(SOURCES, ("arxiv.xml", "phys.xml", "bluesky.json"))}
@@ -215,7 +233,15 @@ def main():
                 source: pool.submit(collect_announcements, source, fetch, handles, first, last, iso_day, TOPIC)
                 for source in SITES if source in registry.get("researchWatchlist", {})
             }
-            readiness_jobs = {issuer: pool.submit(collect_target, issuer, fetch, args.day) for issuer in WATCH}
+            bip_document = pool.submit(fetch, BIP_RAW)
+
+            def readiness_fetch(url):
+                return bip_document.result() if url == BIP_RAW else fetch(url)
+
+            readiness_jobs = {issuer: pool.submit(collect_target, issuer, readiness_fetch, args.day)
+                              for issuer in WATCH}
+            project_jobs = {project: pool.submit(refresh_project, project, readiness_fetch, args.day,
+                                                projects.get(project, {})) for project in PROJECT_SOURCES}
             for results, tasks in ((payloads, jobs), (announcements, organization_jobs)):
                 for source, job in tasks.items():
                     try:
@@ -231,8 +257,11 @@ def main():
                 except (OSError, ValueError, ET.ParseError) as error:
                     targets["sources"][issuer] = "unavailable"
                     print(f"Readiness {issuer}: {type(error).__name__}: {error}")
-    snapshot = update(args.day, previous, payloads, registry, args.baseline, announcements)
+            projects = {project: job.result() for project, job in project_jobs.items()}
+    evidence_fetch = None if args.fixtures or args.baseline else lambda url: fetch(url, verify_source=True)
+    snapshot = update(args.day, previous, payloads, registry, args.baseline, announcements, evidence_fetch)
     snapshot["readinessTargets"] = targets
+    snapshot["projectReadiness"] = projects
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix(".tmp")
     temporary.write_bytes((json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))

@@ -1,5 +1,8 @@
 from datetime import date
 import unittest
+from unittest.mock import patch
+from ssl import SSLCertVerificationError
+from urllib.error import URLError
 
 from readiness_targets import WATCH, collect_target, published_target
 
@@ -44,3 +47,39 @@ class ReadinessTargetsTest(unittest.TestCase):
         article = b"""<p>Banks must complete post-quantum migration by 2029-01-01.
         Banks must complete post-quantum migration by 2030-01-01.</p>"""
         self.assertIsNone(published_target("Banking & Finance", article, DAY, RBI_URL, "Reserve Bank of India"))
+
+    def test_trai_retries_certificate_failure_on_official_alternate(self):
+        index = WATCH["TRAI"][1]
+        alternate = index.replace("www.trai.gov.in", "trai.gov.in")
+        article = "https://trai.gov.in/notifications/test"
+        requests = []
+
+        def fetch(url):
+            requests.append(url)
+            if url == index:
+                raise URLError(SSLCertVerificationError("fixture untrusted certificate"))
+            if url == alternate:
+                return b'<a href="/notifications/test">Post-quantum migration for telecom</a>'
+            if url == article:
+                return b"<p>Telecom carriers must complete post-quantum migration by 2030-12-31.</p>"
+            self.fail(f"Unexpected URL {url}")
+
+        result = collect_target("TRAI", fetch, DAY)
+        self.assertEqual(requests, [index, alternate, article])
+        self.assertEqual(result["url"], article)
+        self.assertEqual(result["date"], "2030-12-31")
+
+    def test_trai_reports_unavailable_if_both_certificates_fail(self):
+        def fetch(_url):
+            raise URLError(SSLCertVerificationError("fixture untrusted certificate"))
+
+        with patch("readiness_targets.fetch_trai_with_windows", return_value=None), self.assertRaises(URLError):
+            collect_target("TRAI", fetch, DAY)
+
+    def test_trai_uses_verified_windows_transport_after_both_certificate_errors(self):
+        def fetch(_url):
+            raise URLError(SSLCertVerificationError("fixture untrusted certificate"))
+
+        with patch("readiness_targets.fetch_trai_with_windows", return_value=b"<html>No matching notices</html>") as fallback:
+            self.assertIsNone(collect_target("TRAI", fetch, DAY))
+            fallback.assert_called_once_with(WATCH["TRAI"][1])

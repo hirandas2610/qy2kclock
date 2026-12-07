@@ -1,7 +1,13 @@
 """Read explicit migration dates from first-party project publications."""
 
 from datetime import date, datetime
+import os
+from pathlib import Path
 import re
+import subprocess
+import sys
+from ssl import SSLCertVerificationError
+from urllib.error import URLError
 
 from announcements import Page
 
@@ -75,9 +81,58 @@ def published_target(domain, payload, checked_day, url, issuer):
             "url": url, "claim": claim, "checkedOn": checked_day.isoformat()}
 
 
+def certificate_failure(error):
+    reason = error.reason if isinstance(error, URLError) else error
+    return isinstance(reason, SSLCertVerificationError)
+
+
+def fetch_trai_with_windows(url):
+    """Use the Windows system curl's Schannel verifier for an official TRAI URL."""
+    system_root = os.environ.get("SystemRoot")
+    if sys.platform != "win32" or not system_root:
+        return None
+    curl = Path(system_root) / "System32" / "curl.exe"
+    if not curl.is_file():
+        return None
+    try:
+        result = subprocess.run(
+            [str(curl), "--disable", "--silent", "--show-error", "--fail", "--proto", "=https",
+             "--max-time", "10", "--max-filesize", "5000000", "--write-out", "\n%{http_code}", url],
+            capture_output=True, timeout=12, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise OSError(f"Windows HTTPS fallback failed: {error}") from error
+    body, _, status = result.stdout.rpartition(b"\n")
+    if result.returncode or status != b"200" or not body or len(body) > 5_000_000:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise OSError(f"Windows HTTPS fallback failed (curl {result.returncode}, HTTP {status[:3].decode('ascii', errors='replace')}): {detail}")
+    return body
+
+
+def fetch_authority(url, fetch):
+    try:
+        return fetch(url), url
+    except (URLError, SSLCertVerificationError) as error:
+        parts = urlsplit(url)
+        if (not certificate_failure(error) or parts.scheme != "https"
+                or parts.netloc not in {"www.trai.gov.in", "trai.gov.in"}):
+            raise
+        host = "trai.gov.in" if parts.netloc == "www.trai.gov.in" else "www.trai.gov.in"
+        alternate = parts._replace(netloc=host).geturl()
+        try:
+            return fetch(alternate), alternate
+        except (URLError, SSLCertVerificationError) as alternate_error:
+            if not certificate_failure(alternate_error):
+                raise
+            body = fetch_trai_with_windows(url)
+            if body is None:
+                raise
+            return body, url
+
+
 def collect_target(issuer, fetch, checked_day):
     domain, index, kind, host = WATCH[issuer]
-    payload = fetch(index)
+    payload, index = fetch_authority(index, fetch)
     if kind == "document":
         return published_target(domain, payload, checked_day, index, issuer)
 
@@ -101,10 +156,10 @@ def collect_target(issuer, fetch, checked_day):
                 and PQC.search(text) and url not in relevant):
             relevant.append(url)
     for url in relevant[:8]:
-        payload = fetch(url)
+        payload, source_url = fetch_authority(url, fetch)
         if payload.startswith(b"%PDF"):
             continue
-        candidate = published_target(domain, payload, checked_day, url, issuer)
+        candidate = published_target(domain, payload, checked_day, source_url, issuer)
         if candidate:
             found[candidate["date"]] = candidate
     return next(iter(found.values())) if len(found) == 1 else None

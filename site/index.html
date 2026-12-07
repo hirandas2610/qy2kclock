@@ -39,7 +39,7 @@
         <p class="forecast-target-label">Forecast target</p>
         <div id="forecast-targets" class="choices forecast-targets" role="group" aria-label="Forecast target"></div>
         <p id="forecast-definition" class="forecast-target-definition"></p>
-        <p id="forecast-caveat" class="forecast-target-roadmap" hidden></p>
+        <p id="forecast-caveat" class="info-note" hidden></p>
       </div>
       <div class="clock-top">
         <h2 id="clock-title">Median countdown</h2>
@@ -80,7 +80,7 @@
       </details>
       <section class="clock-history" aria-labelledby="history-title">
         <h3 id="history-title">Recent clock changes</h3>
-        <p id="history-note" hidden></p>
+        <p id="history-note" class="info-note" hidden></p>
         <ul id="history-changes" class="signals" hidden></ul>
         <details id="history-panel">
           <summary>View daily checks</summary>
@@ -93,12 +93,12 @@
 
     <section class="panel readiness" id="readiness" aria-labelledby="readiness-title">
       <h2 id="readiness-title">Post-quantum readiness</h2>
-      <p>Tracked projects only. Each bar shows the share of checks documented for the project’s current stage.</p>
+      <p class="info-note">Tracked projects only. Each bar shows the share of checks documented for the project’s current stage.</p>
       <p id="readiness-status" class="readiness-status" role="status">Loading readiness milestones…</p>
       <div id="readiness-cards" class="readiness-cards"></div>
       <details id="readiness-timeline" class="readiness-timeline" hidden>
         <summary>Authority migration targets vs. Q-Day</summary>
-        <p>We monitor multiple regulators, standards bodies, and protocol authorities for published post-quantum migration targets.</p>
+        <p class="info-note">We monitor multiple regulators, standards bodies, and protocol authorities for published post-quantum migration targets.</p>
         <ul class="timeline-key" aria-label="Timeline legend">
           <li class="key-band">P10–P90 forecast range</li>
           <li class="key-median">P50 median</li>
@@ -115,29 +115,37 @@
         <div>
           <h2 id="evidence-title">Discovery feeds</h2>
           <p id="evidence-summary"></p>
-          <p>Shared across both clocks. Discoveries only affect a forecast after evidence review.</p>
         </div>
         <details class="feed-sources">
           <summary>Feed status</summary>
           <ul id="sources" class="sources"></ul>
         </details>
       </div>
+      <p class="info-note"><strong>Checked and published in the same run.</strong> The scheduled update includes discoveries dated today in UTC. A clock moves only when a comparable estimate passes automatic verification and changes its median.</p>
       <div id="feed-filters" class="feed-filters" role="group" aria-label="Filter discoveries by source"></div>
+      <div class="feed-query">
+        <label>Search titles <input id="feed-search" type="search"></label>
+        <label>Date (UTC) <select id="feed-date" aria-describedby="feed-date-range"><option value="">All recent dates</option></select></label>
+      </div>
+      <p id="feed-date-range" class="info-note">Shows the latest update day and the previous 7 days (UTC).</p>
       <p id="feed-count" class="feed-count" role="status"></p>
-      <ul id="signals" class="feed-list" aria-label="Discoveries"></ul>
-      <button id="feed-more" class="feed-more" type="button" hidden>Show more</button>
+      <div id="signals"></div>
+      <div id="feed-pagination" class="feed-pagination" role="group" aria-label="Discovery pages" hidden>
+        <button id="feed-previous" type="button" aria-controls="signals">Previous</button>
+        <button id="feed-next" type="button" aria-controls="signals">Next</button>
+      </div>
     </section>
 
     <section class="panel method" id="method" aria-labelledby="method-title">
       <h2 id="method-title">How the clock works</h2>
       <p>The starting curve fits the midpoints of the Global Risk Institute and evolutionQ survey ranges at 10 and 15 years. The probabilities shown are model estimates. <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Read the survey</a></p>
-      <p>A reviewed resource estimate can move its target’s date if its physical-qubit requirement is comparable to an earlier estimate at the same 24-hour benchmark. The review records the sources, matching assumptions and calculation. Papers, press coverage and social posts can surface discoveries for review.</p>
+      <p>A reviewed resource estimate can move its target’s date if its physical-qubit requirement is comparable to an earlier estimate at the same 24-hour benchmark. The updater can automatically approve explicitly comparable tables from supported publishers, then show the sources and matching assumptions. Other discoveries stay in the feed. Papers, press coverage and social posts can surface discoveries for review.</p>
       <details><summary>How the P-256 scenario is calculated</summary>
         <p>The scenario starts from the RSA-2048 survey curve and uses the physical-qubit ratio in a 2020 study that estimated both targets under a 24-hour benchmark. The model converts that ratio into time shifts at one, two, and four years per doubling, then averages the shifted curves. Later hardware models can reverse the order of the targets. The P-256 dates depend on this specific comparison and the uncalibrated scaling assumptions.</p>
       </details>
       <details><summary>Model assumptions and daily updates</summary>
         <p>The fixed log-logistic baseline is anchored on March 9, 2026, with 38.5% probability at year 10 and 60.5% at year 15. For each target, we convert reviewed qubit-count revisions into doublings with log₂(new ÷ previous), sum them, and cap the adjustment at four doublings in either direction. The forecast averages time-shifted curves using equally weighted assumptions of one, two and four years per doubling, then conditions on the benchmark being unmet at the survey date. The scaling assumptions are uncalibrated.</p>
-        <p>The updater collects discoveries through the last complete UTC day. Approved evidence is recorded separately. Without a change in approved inputs, the forecast dates stay fixed and the countdown continues. When multiple inputs change, the displayed contributions are computed in evidence-ID order and sum to the total; individual contributions can depend on that order. P10, P50 and P90 show the dates by which the model estimates a 10%, 50% and 90% chance of reaching the selected benchmark. The chart samples the forecast on January 1 of each year.</p>
+        <p>The updater collects discoveries dated through the current UTC day and verifies qualifying estimates in the same run. Approved evidence is recorded separately. Without a change in approved inputs, the forecast dates stay fixed and the countdown continues. When multiple inputs change, the displayed contributions are computed in evidence-ID order and sum to the total; individual contributions can depend on that order. P10, P50 and P90 show the dates by which the model estimates a 10%, 50% and 90% chance of reaching the selected benchmark. The chart samples the forecast on January 1 of each year.</p>
       </details>
     </section>
   </main>

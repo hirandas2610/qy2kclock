@@ -168,6 +168,7 @@ def collect_announcements(source, fetch, allowed_handles, first, last, to_day, r
 
 
 def collect_index(source, fetch, allowed_handles, first, last, to_day, relevant, index, prefix):
+    from auto_evidence import publisher_links
     links = article_links(index, prefix, Page(fetch(index)))
     if not links:
         raise ValueError("No article links found on announcement index")
@@ -201,6 +202,8 @@ def collect_index(source, fetch, allowed_handles, first, last, to_day, relevant,
         if first <= day <= last and relevant.search(f"{title} {description}"):
             entry = {"id": url.rstrip("/"), "paper": None, "day": day, "source": source,
                      "title": title[:240], "url": url}
+            if links := publisher_links(page, url):
+                entry["primarySources"] = links
             posts = x_posts(page.links, allowed_handles)
             if posts:
                 entry["xPosts"] = posts

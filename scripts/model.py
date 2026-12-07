@@ -39,7 +39,7 @@ def https_host(url):
     return parts.hostname.lower()
 
 
-def reviewed_evidence(registry, day):
+def reviewed_evidence(registry, day, *, include_today=False):
     reviews = []
     ids = set()
     accounts = registry["xAccounts"]
@@ -79,7 +79,7 @@ def reviewed_evidence(registry, day):
             if not revision["matchedConditions"].strip():
                 raise ValueError(f"{identifier}: document the matched experimental assumptions")
             item["doublings"] = math.log2(new / old)
-        if item_day < day:
+        if item_day < day or (include_today and item_day == day):
             reviews.append(item)
     return sorted(reviews, key=lambda item: (item["day"], item["id"]), reverse=True)
 

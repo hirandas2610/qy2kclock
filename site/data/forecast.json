@@ -1,7 +1,7 @@
 {
   "model": "2.0",
-  "asOf": "2026-12-07",
-  "evidenceDay": "2026-12-07",
+  "asOf": "2026-12-08",
+  "evidenceDay": "2026-12-08",
   "trackingSince": "2026-12-04",
   "report": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
   "sources": {
@@ -556,14 +556,6 @@
       "source": "Quantinuum",
       "title": "Quantinuum Demonstrates First Fault-Tolerant Quantum Computation Enabled by Real-Time GPU Decoding",
       "url": "https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding"
-    },
-    {
-      "id": "https://www.quantinuum.com/press-releases/quantinuum-to-participate-in-the-ubs-30th-annual-global-technology-and-ai-conference",
-      "paper": null,
-      "day": "2026-11-30",
-      "source": "Quantinuum",
-      "title": "Quantinuum to Participate in the UBS 30 th Annual Global Technology and AI Conference",
-      "url": "https://www.quantinuum.com/press-releases/quantinuum-to-participate-in-the-ubs-30th-annual-global-technology-and-ai-conference"
     }
   ],
   "evidenceRulesVersion": 2,
@@ -611,6 +603,11 @@
     "items": []
   },
   "history": [
+    {
+      "day": "2026-12-08",
+      "median": "2038-07-21",
+      "days": 0
+    },
     {
       "day": "2026-12-07",
       "median": "2038-07-21",
@@ -777,7 +774,7 @@
     }
   ],
   "p256": {
-    "asOf": "2026-12-07",
+    "asOf": "2026-12-08",
     "reviews": [
       {
         "id": "atomic-qubits-p256-2026",
@@ -824,6 +821,11 @@
       "items": []
     },
     "history": [
+      {
+        "day": "2026-12-08",
+        "median": "2045-03-12",
+        "days": 0
+      },
       {
         "day": "2026-12-07",
         "median": "2045-03-12",
@@ -1057,8 +1059,8 @@
       "liveKeyAgreement": true,
       "source": "Cloudflare visitor-to-edge deployment table",
       "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#visitor-to-cloudflare",
-      "checkedOn": "2026-12-07",
-      "verifiedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
       "status": "verified"
     },
     "bitcoin-bip360": {
@@ -1071,8 +1073,8 @@
       "limit": "This tracks Pay-to-Merkle-Root, which addresses long-exposure attacks. Full post-quantum signature adoption is outside this scope.",
       "source": "Bitcoin Improvement Proposal 360",
       "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
-      "checkedOn": "2026-12-07",
-      "verifiedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
       "status": "verified"
     }
   }

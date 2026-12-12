@@ -1,7 +1,7 @@
 {
   "model": "2.0",
-  "asOf": "2026-12-11",
-  "evidenceDay": "2026-12-11",
+  "asOf": "2026-12-12",
+  "evidenceDay": "2026-12-12",
   "trackingSince": "2026-12-04",
   "report": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
   "sources": {
@@ -2380,62 +2380,6 @@
       "source": "Quantinuum",
       "title": "UK Government Selects Quantinuum to Advance Fault-Tolerant Quantum Computing ‍",
       "url": "https://www.quantinuum.com/press-releases/uk-government-selects-quantinuum-to-advance-fault-tolerant-quantum-computing"
-    },
-    {
-      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rt2ugv2a",
-      "paper": "2612.06277",
-      "day": "2026-12-04",
-      "source": "Bluesky",
-      "title": "Habitamu Y. Walelign, Lokendra S. Dhami, John M. Nichol: Extracting interfacial defect densities in Si/SiGe spin-qubit structures using bias cooling https://arxiv.org/abs/2612.06277 https://arxiv.org/pdf/2612.06277 https://arxiv.org/html/26",
-      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rt2ugv2a"
-    },
-    {
-      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rjp6lv2a",
-      "paper": "2612.06168",
-      "day": "2026-12-04",
-      "source": "Bluesky",
-      "title": "Hussain Billah, Nasrullah Masud, Md Murad Hossain Sarker: From Qubit Readout to DRBG Seed: A Per-Backend, Held-Out Entropy Account of a Cloud Quantum Randomness Service on Superconducting Har... https://arxiv.org/abs/2612.06168 https://arxi",
-      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rjp6lv2a"
-    },
-    {
-      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rinw7a2l",
-      "paper": "2612.06131",
-      "day": "2026-12-04",
-      "source": "Bluesky",
-      "title": "Peixue Wu: Constructive examples of superadditivity of classical communication via quantum error correcting codes https://arxiv.org/abs/2612.06131 https://arxiv.org/pdf/2612.06131 https://arxiv.org/html/2612.06131",
-      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7rinw7a2l"
-    },
-    {
-      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7r35p4m2k",
-      "paper": "2612.05841",
-      "day": "2026-12-04",
-      "source": "Bluesky",
-      "title": "Ji-Chong Yang, Yu Shi: Leggett inequality is violated by a two-qubit pure state if and only if its concurrence is larger than 0.8960 https://arxiv.org/abs/2612.05841 https://arxiv.org/pdf/2612.05841 https://arxiv.org/html/2612.05841",
-      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7r35p4m2k"
-    },
-    {
-      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7quw7hx2o",
-      "paper": "2612.05713",
-      "day": "2026-12-04",
-      "source": "Bluesky",
-      "title": "Ricardo Puebla, Fernando J. G\\'omez-Ruiz, Erik Torrontegui: Quantum computer simulation of critical mean-field systems: Third-order exceptional point and Kibble-Zurek mechanism https://arxiv.org/abs/2612.05713 https://arxiv.org/pdf/2612.057",
-      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7quw7hx2o"
-    },
-    {
-      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7q5ytkm24",
-      "paper": "2612.04949",
-      "day": "2026-12-04",
-      "source": "Bluesky",
-      "title": "Chikara Shinei: Spin decoherence sources of room-temperature oxygen-vacancy qubits in 4H-SiC: a classical spin bath validated by a Lindblad cluster-correlation expansion https://arxiv.org/abs/2612.04949 https://arxiv.org/pdf/2612.04949 http",
-      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7q5ytkm24"
-    },
-    {
-      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7pwpoip25",
-      "paper": "2612.04798",
-      "day": "2026-12-04",
-      "source": "Bluesky",
-      "title": "Bryan Clark, Lucas K. Wagner, Brenda M. Rubenstein: The Promise and Challenges of Quantum Computing Potential Energy Surfaces https://arxiv.org/abs/2612.04798 https://arxiv.org/pdf/2612.04798 https://arxiv.org/html/2612.04798",
-      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n3t7pwpoip25"
     }
   ],
   "evidenceRulesVersion": 2,
@@ -2483,6 +2427,11 @@
     "items": []
   },
   "history": [
+    {
+      "day": "2026-12-12",
+      "median": "2038-07-21",
+      "days": 0
+    },
     {
       "day": "2026-12-11",
       "median": "2038-07-21",
@@ -2669,7 +2618,7 @@
     }
   ],
   "p256": {
-    "asOf": "2026-12-11",
+    "asOf": "2026-12-12",
     "reviews": [
       {
         "id": "atomic-qubits-p256-2026",
@@ -2716,6 +2665,11 @@
       "items": []
     },
     "history": [
+      {
+        "day": "2026-12-12",
+        "median": "2045-03-12",
+        "days": 0
+      },
       {
         "day": "2026-12-11",
         "median": "2045-03-12",
@@ -2969,8 +2923,8 @@
       "liveKeyAgreement": true,
       "source": "Cloudflare visitor-to-edge deployment table",
       "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#visitor-to-cloudflare",
-      "checkedOn": "2026-12-11",
-      "verifiedOn": "2026-12-11",
+      "checkedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
       "status": "verified"
     },
     "bitcoin-bip360": {
@@ -2983,8 +2937,8 @@
       "limit": "This tracks Pay-to-Merkle-Root, which addresses long-exposure attacks. Full post-quantum signature adoption is outside this scope.",
       "source": "Bitcoin Improvement Proposal 360",
       "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
-      "checkedOn": "2026-12-11",
-      "verifiedOn": "2026-12-11",
+      "checkedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
       "status": "verified"
     }
   }

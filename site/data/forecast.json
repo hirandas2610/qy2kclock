@@ -1,7 +1,7 @@
 {
   "model": "2.0",
-  "asOf": "2026-12-19",
-  "evidenceDay": "2026-12-19",
+  "asOf": "2026-12-20",
+  "evidenceDay": "2026-12-20",
   "trackingSince": "2026-12-04",
   "report": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
   "sources": {
@@ -2697,6 +2697,11 @@
   },
   "history": [
     {
+      "day": "2026-12-20",
+      "median": "2038-07-21",
+      "days": 0
+    },
+    {
       "day": "2026-12-19",
       "median": "2038-07-21",
       "days": 0
@@ -2922,7 +2927,7 @@
     }
   ],
   "p256": {
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "reviews": [
       {
         "id": "atomic-qubits-p256-2026",
@@ -2969,6 +2974,11 @@
       "items": []
     },
     "history": [
+      {
+        "day": "2026-12-20",
+        "median": "2045-03-12",
+        "days": 0
+      },
       {
         "day": "2026-12-19",
         "median": "2045-03-12",
@@ -3262,8 +3272,8 @@
       "liveKeyAgreement": true,
       "source": "Cloudflare visitor-to-edge deployment table",
       "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#visitor-to-cloudflare",
-      "checkedOn": "2026-12-19",
-      "verifiedOn": "2026-12-19",
+      "checkedOn": "2026-12-20",
+      "verifiedOn": "2026-12-20",
       "status": "verified"
     },
     "bitcoin-bip360": {
@@ -3276,8 +3286,8 @@
       "limit": "This tracks Pay-to-Merkle-Root, which addresses long-exposure attacks. Full post-quantum signature adoption is outside this scope.",
       "source": "Bitcoin Improvement Proposal 360",
       "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
-      "checkedOn": "2026-12-19",
-      "verifiedOn": "2026-12-19",
+      "checkedOn": "2026-12-20",
+      "verifiedOn": "2026-12-20",
       "status": "verified"
     }
   }

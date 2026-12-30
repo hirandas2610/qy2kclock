@@ -1,7 +1,7 @@
 {
   "model": "2.0",
-  "asOf": "2026-12-29",
-  "evidenceDay": "2026-12-29",
+  "asOf": "2026-12-30",
+  "evidenceDay": "2026-12-30",
   "trackingSince": "2026-12-04",
   "report": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
   "sources": {
@@ -13,6 +13,574 @@
     "IBM Quantum": "checked"
   },
   "evidence": [
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvxfhjn2b",
+      "paper": "2612.47182",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Meng Cao, Kun Zhou: New Characterization of the Minimum Distance of Matrix-Product Codes and Related Quantum Error-Correcting Codes https://arxiv.org/abs/2612.47182 https://arxiv.org/pdf/2612.47182 https://arxiv.org/html/2612.47182",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvxfhjn2b"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvtbjwr27",
+      "paper": "2612.47138",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Hussain Ali Razvi, Vysakh Sajeevkumar, I-Chi Chen, Ivana Mih\\'alikov\\'a: Projective Quantum Phase Estimation and Corresponding Fault Tolerant Cost https://arxiv.org/abs/2612.47138 https://arxiv.org/pdf/2612.47138 https://arxiv.org/html/2612",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvtbjwr27"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvr75vr2j",
+      "paper": "2612.47071",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Anubhav Chaturvedi: Exponential Predictive Advantage of Qubits over Bits https://arxiv.org/abs/2612.47071 https://arxiv.org/pdf/2612.47071 https://arxiv.org/html/2612.47071",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvr75vr2j"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvq64hw25",
+      "paper": "2612.47042",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Taiqi Zhou, Chen Huang, Zhiding Liang: Universal Exact Unitary Synthesis with Programmable Multi-Qubit Gates https://arxiv.org/abs/2612.47042 https://arxiv.org/pdf/2612.47042 https://arxiv.org/html/2612.47042",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulvq64hw25"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulviwyp52b",
+      "paper": "2612.46929",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Liu, Mohapatra, Than, Bierman, Zhou, Green, Liu, Linke: Realization of Qubit-Oscillator State Transfer and Algorithm Primitives on a Programmable Hybrid Quantum Processor https://arxiv.org/abs/2612.46929 https://arxiv.org/pdf/2612.46929 htt",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulviwyp52b"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulv4kecv2b",
+      "paper": "2612.46588",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Saurabh Rai: Improving the success probability of Haag-Ruelle wave-packet preparation on quantum computers https://arxiv.org/abs/2612.46588 https://arxiv.org/pdf/2612.46588 https://arxiv.org/html/2612.46588",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulv4kecv2b"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5uluyg3wk26",
+      "paper": "2612.46505",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Amit Hagar: No free lunch: what Willow's error-correction data teach about scaling https://arxiv.org/abs/2612.46505 https://arxiv.org/pdf/2612.46505 https://arxiv.org/html/2612.46505",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5uluyg3wk26"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulur6u722u",
+      "paper": "2612.46409",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Theofilos Augoustis, Peter Wegmann, Anubhav Panda, Emmanouil Giortamis, Pramod Bhatotia: QShell: An FPGA Shell for Quantum Error Correction https://arxiv.org/abs/2612.46409 https://arxiv.org/pdf/2612.46409 https://arxiv.org/html/2612.46409",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulur6u722u"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5uluo3wnd2r",
+      "paper": "2612.46369",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Alec Cao, Theodor Lukin Yelin, Alison Weiss, William J. Eckner, Nelson Darkwah Oppong, Adam M. Kaufman: High-fidelity single-qubit gates for optical qubits https://arxiv.org/abs/2612.46369 https://arxiv.org/pdf/2612.46369 https://arxiv.org/",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5uluo3wnd2r"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ultjvsmy2a",
+      "paper": "2612.45424",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Hsuan-Chu Chen, Laura S. Herzog, Robert Wille: Leveraging Flexible Auxiliary Qubit Placement for Lattice Surgery Compilation on Color Codes https://arxiv.org/abs/2612.45424 https://arxiv.org/pdf/2612.45424 https://arxiv.org/html/2612.45424",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ultjvsmy2a"
+    },
+    {
+      "id": "bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulthtyh52b",
+      "paper": "2612.45418",
+      "day": "2026-12-30",
+      "source": "Bluesky",
+      "title": "Ming-Rui Li, Shi-Xin Zhang, Shuo Liu: Percolation and the Communication Cost of Recovering a Monitored Surface-Code Qubit https://arxiv.org/abs/2612.45418 https://arxiv.org/pdf/2612.45418 https://arxiv.org/html/2612.45418",
+      "url": "https://bsky.app/profile/did:plc:melooq3pgxglmzuttf2wr5es/post/3n5ulthtyh52b"
+    },
+    {
+      "id": "arxiv:2612.47183",
+      "paper": "2612.47183",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Quantum Simulation of Heavy Element Chemistry with the X2C Hamiltonian",
+      "url": "https://arxiv.org/abs/2612.47183"
+    },
+    {
+      "id": "arxiv:2612.47182",
+      "paper": "2612.47182",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "New Characterization of the Minimum Distance of Matrix-Product Codes and Related Quantum Error-Correcting Codes",
+      "url": "https://arxiv.org/abs/2612.47182"
+    },
+    {
+      "id": "arxiv:2612.47138",
+      "paper": "2612.47138",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Projective Quantum Phase Estimation and Corresponding Fault Tolerant Cost",
+      "url": "https://arxiv.org/abs/2612.47138"
+    },
+    {
+      "id": "arxiv:2612.47071",
+      "paper": "2612.47071",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Exponential Predictive Advantage of Qubits over Bits",
+      "url": "https://arxiv.org/abs/2612.47071"
+    },
+    {
+      "id": "arxiv:2612.47042",
+      "paper": "2612.47042",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Universal Exact Unitary Synthesis with Programmable Multi-Qubit Gates",
+      "url": "https://arxiv.org/abs/2612.47042"
+    },
+    {
+      "id": "arxiv:2612.46996",
+      "paper": "2612.46996",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Quantum Networks in Time",
+      "url": "https://arxiv.org/abs/2612.46996"
+    },
+    {
+      "id": "arxiv:2612.46937",
+      "paper": "2612.46937",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Classical Verification of Quantum Sampling with Negligible Error",
+      "url": "https://arxiv.org/abs/2612.46937"
+    },
+    {
+      "id": "arxiv:2612.46929",
+      "paper": "2612.46929",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Realization of Qubit-Oscillator State Transfer and Algorithm Primitives on a Programmable Hybrid Quantum Processor",
+      "url": "https://arxiv.org/abs/2612.46929"
+    },
+    {
+      "id": "arxiv:2612.46871",
+      "paper": "2612.46871",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Higher Order Quantum Boltzmann Machines",
+      "url": "https://arxiv.org/abs/2612.46871"
+    },
+    {
+      "id": "arxiv:2612.46835",
+      "paper": "2612.46835",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Quantum simulation of atomic nuclei with near-optimal algorithms",
+      "url": "https://arxiv.org/abs/2612.46835"
+    },
+    {
+      "id": "arxiv:2612.46795",
+      "paper": "2612.46795",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Eigenphase geometry and the query cost of block-encoded matrix functions",
+      "url": "https://arxiv.org/abs/2612.46795"
+    },
+    {
+      "id": "arxiv:2612.46624",
+      "paper": "2612.46624",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Quantum-classical Correspondence and Independence of Input Preparation for All-Unitary Linear Computing",
+      "url": "https://arxiv.org/abs/2612.46624"
+    },
+    {
+      "id": "arxiv:2612.46588",
+      "paper": "2612.46588",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Improving the success probability of Haag-Ruelle wave-packet preparation on quantum computers",
+      "url": "https://arxiv.org/abs/2612.46588"
+    },
+    {
+      "id": "arxiv:2612.46584",
+      "paper": "2612.46584",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Quantum Key Distribution with Time-Bin Entangled Photons from Quantum Dots",
+      "url": "https://arxiv.org/abs/2612.46584"
+    },
+    {
+      "id": "arxiv:2612.46505",
+      "paper": "2612.46505",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "No free lunch: what Willow's error-correction data teach about scaling",
+      "url": "https://arxiv.org/abs/2612.46505"
+    },
+    {
+      "id": "arxiv:2612.46490",
+      "paper": "2612.46490",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Quantum Equilibrium Propagation without Waiting for a Steady State",
+      "url": "https://arxiv.org/abs/2612.46490"
+    },
+    {
+      "id": "arxiv:2612.46410",
+      "paper": "2612.46410",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "A Two-Subspace Quantum Krylov Method for Finite-Temperature Dynamical Correlations",
+      "url": "https://arxiv.org/abs/2612.46410"
+    },
+    {
+      "id": "arxiv:2612.46409",
+      "paper": "2612.46409",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "QShell: An FPGA Shell for Quantum Error Correction",
+      "url": "https://arxiv.org/abs/2612.46409"
+    },
+    {
+      "id": "arxiv:2612.46399",
+      "paper": "2612.46399",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Sampling and Product-Space Limits in Quantum Diagonalization of Lead-Iodide Clusters",
+      "url": "https://arxiv.org/abs/2612.46399"
+    },
+    {
+      "id": "arxiv:2612.46386",
+      "paper": "2612.46386",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Invariant-Characterized Dissipation Immune Dynamics and Quantum Encoding in Cascaded Quantum Systems",
+      "url": "https://arxiv.org/abs/2612.46386"
+    },
+    {
+      "id": "arxiv:2612.46369",
+      "paper": "2612.46369",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "High-fidelity single-qubit gates for optical qubits",
+      "url": "https://arxiv.org/abs/2612.46369"
+    },
+    {
+      "id": "arxiv:2612.46354",
+      "paper": "2612.46354",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Electron spin-bath limited coherence of the $V_B^-$ center in hexagonal boron nitride",
+      "url": "https://arxiv.org/abs/2612.46354"
+    },
+    {
+      "id": "arxiv:2612.46345",
+      "paper": "2612.46345",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Hybrid Quantum and Chaotic Cryptographic Random Number Generator: KURNAZ-32",
+      "url": "https://arxiv.org/abs/2612.46345"
+    },
+    {
+      "id": "arxiv:2612.46248",
+      "paper": "2612.46248",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "DynaMAP: Multi-Mapping Routing with Adaptive Merging and Branch Prediction for Dynamic Quantum Circuits",
+      "url": "https://arxiv.org/abs/2612.46248"
+    },
+    {
+      "id": "arxiv:2612.46167",
+      "paper": "2612.46167",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Classical simulation of long-time quench dynamics in two dimensions",
+      "url": "https://arxiv.org/abs/2612.46167"
+    },
+    {
+      "id": "arxiv:2612.46149",
+      "paper": "2612.46149",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Acoustic impedance inversion method based on quantum neural networks and tree tensor networks on superconducting quantum computers",
+      "url": "https://arxiv.org/abs/2612.46149"
+    },
+    {
+      "id": "arxiv:2612.45976",
+      "paper": "2612.45976",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Classical Feedback Enables Quadratic Savings in Distributed Quantum Readout",
+      "url": "https://arxiv.org/abs/2612.45976"
+    },
+    {
+      "id": "arxiv:2612.45841",
+      "paper": "2612.45841",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Beyond LXEB: Likelihood-Based Tests for Certified Randomness from Random Circuit Sampling",
+      "url": "https://arxiv.org/abs/2612.45841"
+    },
+    {
+      "id": "arxiv:2612.45826",
+      "paper": "2612.45826",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Demonstrating three-copy activation of genuine multipartite entanglement from a two-copy biseparable state: Climbing the activation hierarchy",
+      "url": "https://arxiv.org/abs/2612.45826"
+    },
+    {
+      "id": "arxiv:2612.45824",
+      "paper": "2612.45824",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Learning the quantum information geometry of QAOA",
+      "url": "https://arxiv.org/abs/2612.45824"
+    },
+    {
+      "id": "arxiv:2612.45821",
+      "paper": "2612.45821",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Pathological Examples of Quantum Phase Estimation Ringing Error",
+      "url": "https://arxiv.org/abs/2612.45821"
+    },
+    {
+      "id": "arxiv:2612.45820",
+      "paper": "2612.45820",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Distcert: certified bounds on the distance of quantum CSS codes",
+      "url": "https://arxiv.org/abs/2612.45820"
+    },
+    {
+      "id": "arxiv:2612.45816",
+      "paper": "2612.45816",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Observational entropy and optimal logical recovery with compressed syndromes",
+      "url": "https://arxiv.org/abs/2612.45816"
+    },
+    {
+      "id": "arxiv:2612.45638",
+      "paper": "2612.45638",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Decoherence-based vulnerabilities in entanglement-based quantum networks",
+      "url": "https://arxiv.org/abs/2612.45638"
+    },
+    {
+      "id": "arxiv:2612.45627",
+      "paper": "2612.45627",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Distilling Magic States from Heterogeneous Inputs",
+      "url": "https://arxiv.org/abs/2612.45627"
+    },
+    {
+      "id": "arxiv:2612.45598",
+      "paper": "2612.45598",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "QMA-Completeness of Unweighted Two-Local Hamiltonians with a Fixed Interaction",
+      "url": "https://arxiv.org/abs/2612.45598"
+    },
+    {
+      "id": "arxiv:2612.45580",
+      "paper": "2612.45580",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Twisted ring encoding for discrete angular optimization",
+      "url": "https://arxiv.org/abs/2612.45580"
+    },
+    {
+      "id": "arxiv:2612.45535",
+      "paper": "2612.45535",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Large Scale Quantum Time Photonic Ising Machine",
+      "url": "https://arxiv.org/abs/2612.45535"
+    },
+    {
+      "id": "arxiv:2612.45463",
+      "paper": "2612.45463",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Adapting Quantum Codes to New Errors",
+      "url": "https://arxiv.org/abs/2612.45463"
+    },
+    {
+      "id": "arxiv:2612.45429",
+      "paper": "2612.45429",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "QEDO: software for certified audits of decoder optimality",
+      "url": "https://arxiv.org/abs/2612.45429"
+    },
+    {
+      "id": "arxiv:2612.45424",
+      "paper": "2612.45424",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Leveraging Flexible Auxiliary Qubit Placement for Lattice Surgery Compilation on Color Codes",
+      "url": "https://arxiv.org/abs/2612.45424"
+    },
+    {
+      "id": "arxiv:2612.45422",
+      "paper": "2612.45422",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Fermionic mixed-state entanglement from correlations alone",
+      "url": "https://arxiv.org/abs/2612.45422"
+    },
+    {
+      "id": "arxiv:2612.45418",
+      "paper": "2612.45418",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Percolation and the Communication Cost of Recovering a Monitored Surface-Code Qubit",
+      "url": "https://arxiv.org/abs/2612.45418"
+    },
+    {
+      "id": "arxiv:2612.44488",
+      "paper": "2612.44488",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Parity-protected integer-fluxonium surface code with $Z$-biased leakage reduction and parked transmon couplers",
+      "url": "https://arxiv.org/abs/2612.44488"
+    },
+    {
+      "id": "arxiv:2612.41894",
+      "paper": "2612.41894",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Symmetrized noncontextuality polytopes for confusabilities: facets for $n\\le5$, liftings of cut-polytope facets, and certified quantum bounds",
+      "url": "https://arxiv.org/abs/2612.41894"
+    },
+    {
+      "id": "arxiv:2612.34347",
+      "paper": "2612.34347",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Toward quantum simulation of holographic ground states: costs and limits of sample-based Krylov quantum diagonalization for the Maldacena-Qi model",
+      "url": "https://arxiv.org/abs/2612.34347"
+    },
+    {
+      "id": "arxiv:2612.31349",
+      "paper": "2612.31349",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "How measurement timing shapes quantum capacity near threshold",
+      "url": "https://arxiv.org/abs/2612.31349"
+    },
+    {
+      "id": "arxiv:2611.34474",
+      "paper": "2611.34474",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Quantum learning survives any memory loss short of total",
+      "url": "https://arxiv.org/abs/2611.34474"
+    },
+    {
+      "id": "arxiv:2611.23505",
+      "paper": "2611.23505",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Degree and normalization frontiers for bounded QSVT inversion",
+      "url": "https://arxiv.org/abs/2611.23505"
+    },
+    {
+      "id": "arxiv:2610.09931",
+      "paper": "2610.09931",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Sufficient quantum provenance: retained fields and certified recording precision",
+      "url": "https://arxiv.org/abs/2610.09931"
+    },
+    {
+      "id": "arxiv:2609.10079",
+      "paper": "2609.10079",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Loss-correcting fault-tolerant quantum computing architecture for neutral atoms",
+      "url": "https://arxiv.org/abs/2609.10079"
+    },
+    {
+      "id": "arxiv:2606.30551",
+      "paper": "2606.30551",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Bridging the NISQ and Fault-Tolerant Regimes: Generative-ML-Assisted Quantum Selected CI for Molecular Simulations",
+      "url": "https://arxiv.org/abs/2606.30551"
+    },
+    {
+      "id": "arxiv:2606.11673",
+      "paper": "2606.11673",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "What fixed Clifford entanglers cannot learn: parity selection rules for data re-uploading circuits",
+      "url": "https://arxiv.org/abs/2606.11673"
+    },
+    {
+      "id": "arxiv:2605.20765",
+      "paper": "2605.20765",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Precision and Privacy in Distributed Quantum Sensing: A Quantum Fisher Information Duality",
+      "url": "https://arxiv.org/abs/2605.20765"
+    },
+    {
+      "id": "arxiv:2604.21210",
+      "paper": "2604.21210",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "The Feedback Hamiltonian is the Score Function: A Diffusion-Model Framework for Quantum Trajectory Reversal",
+      "url": "https://arxiv.org/abs/2604.21210"
+    },
+    {
+      "id": "arxiv:2604.19426",
+      "paper": "2604.19426",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Landscape Compression in Constrained QAOA Tracks Feasibility Loss on IBM Heron Hardware",
+      "url": "https://arxiv.org/abs/2604.19426"
+    },
+    {
+      "id": "arxiv:2603.04524",
+      "paper": "2603.04524",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Towards predictive quantum algorithmic performance: Modeling time-correlated noise at scale",
+      "url": "https://arxiv.org/abs/2603.04524"
+    },
+    {
+      "id": "arxiv:2602.22330",
+      "paper": "2602.22330",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "The unbearable hardness of deciding about magic",
+      "url": "https://arxiv.org/abs/2602.22330"
+    },
+    {
+      "id": "arxiv:2510.13247",
+      "paper": "2510.13247",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Agency cannot be a purely quantum phenomenon",
+      "url": "https://arxiv.org/abs/2510.13247"
+    },
+    {
+      "id": "arxiv:2507.01199",
+      "paper": "2507.01199",
+      "day": "2026-12-30",
+      "source": "arXiv",
+      "title": "Coupled Cluster Downfolding Theory in Simulations of Correlated Systems on Quantum Hardware",
+      "url": "https://arxiv.org/abs/2507.01199"
+    },
     {
       "id": "phys.org/news/2026-12-method-quantum-coherence.html",
       "paper": null,
@@ -2276,6 +2844,11 @@
   },
   "history": [
     {
+      "day": "2026-12-30",
+      "median": "2038-07-21",
+      "days": 0
+    },
+    {
       "day": "2026-12-29",
       "median": "2038-07-21",
       "days": 0
@@ -2551,7 +3124,7 @@
     }
   ],
   "p256": {
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "reviews": [
       {
         "id": "atomic-qubits-p256-2026",
@@ -2598,6 +3171,11 @@
       "items": []
     },
     "history": [
+      {
+        "day": "2026-12-30",
+        "median": "2045-03-12",
+        "days": 0
+      },
       {
         "day": "2026-12-29",
         "median": "2045-03-12",
@@ -2941,8 +3519,8 @@
       "liveKeyAgreement": true,
       "source": "Cloudflare visitor-to-edge deployment table",
       "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#visitor-to-cloudflare",
-      "checkedOn": "2026-12-29",
-      "verifiedOn": "2026-12-29",
+      "checkedOn": "2026-12-30",
+      "verifiedOn": "2026-12-30",
       "status": "verified"
     },
     "bitcoin-bip360": {
@@ -2955,8 +3533,8 @@
       "limit": "This tracks Pay-to-Merkle-Root, which addresses long-exposure attacks. Full post-quantum signature adoption is outside this scope.",
       "source": "Bitcoin Improvement Proposal 360",
       "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
-      "checkedOn": "2026-12-29",
-      "verifiedOn": "2026-12-29",
+      "checkedOn": "2026-12-30",
+      "verifiedOn": "2026-12-30",
       "status": "verified"
     }
   }
